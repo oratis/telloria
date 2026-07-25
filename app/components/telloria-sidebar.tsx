@@ -24,7 +24,11 @@ export type TelloriaNavIconName =
   | "create"
   | "chats";
 
-const MENU_ITEMS: { key: TelloriaMenuItem; label: string; icon: TelloriaNavIconName }[] = [
+const MENU_ITEMS: {
+  key: TelloriaMenuItem;
+  label: string;
+  icon: TelloriaNavIconName;
+}[] = [
   { key: "explore", label: "Explore", icon: "explore" },
   { key: "games", label: "Game rooms", icon: "games" },
   { key: "scene", label: "Scene", icon: "scene" },
@@ -47,10 +51,14 @@ function resolveMenu(pathname: string): TelloriaMenuItem {
   }
   if (pathname === Path.Settings) return "profile";
   if (pathname === Path.Home || pathname === Path.Explore) return "explore";
+  if (pathname.startsWith(Path.Character + "/")) return "explore";
   return "explore";
 }
 
-export function TelloriaNavIcon(props: { name: TelloriaNavIconName; className?: string }) {
+export function TelloriaNavIcon(props: {
+  name: TelloriaNavIconName;
+  className?: string;
+}) {
   const common = {
     className: props.className,
     viewBox: "0 0 24 24",
@@ -190,7 +198,10 @@ export function TelloriaSidebar(props: {
   return (
     <aside className={clsx(styles.sidebar, props.className)}>
       <div className={styles["brand-wrap"]}>
-        <button className={styles["brand-home-btn"]} onClick={() => go(Path.Explore)}>
+        <button
+          className={styles["brand-home-btn"]}
+          onClick={() => go(Path.Explore)}
+        >
           <div className={styles.brand}>Telloria</div>
         </button>
       </div>
@@ -198,10 +209,16 @@ export function TelloriaSidebar(props: {
       <div className={styles.divider} />
 
       <div className={styles["action-group"]}>
-        <button className={styles["primary-action"]} onClick={() => go(Path.NewChat)}>
+        <button
+          className={styles["primary-action"]}
+          onClick={() => go(Path.NewChat)}
+        >
           Create
         </button>
-        <button className={styles["upgrade-action"]} onClick={() => go(Path.Subscribe)}>
+        <button
+          className={styles["upgrade-action"]}
+          onClick={() => go(Path.Subscribe)}
+        >
           Upgrade to Tale+
         </button>
       </div>
@@ -243,7 +260,9 @@ export function TelloriaSidebar(props: {
               className={styles["chat-item"]}
               onClick={() => go(`${Path.SceneChat}/${chat.id}`)}
             >
-              <span className={styles["chat-avatar"]}>{chat.name.charAt(0)}</span>
+              <span className={styles["chat-avatar"]}>
+                {chat.name.charAt(0)}
+              </span>
               <span className={styles["chat-name"]}>{chat.name}</span>
               <span className={styles["chat-dot"]}>{(idx % 9) + 1}</span>
             </button>
@@ -260,7 +279,11 @@ export function TelloriaSidebar(props: {
           <a href="https://discord.com" target="_blank" rel="noreferrer">
             Discord
           </a>
-          <button onClick={() => showToast("App download page is coming soon.")}>App</button>
+          <button
+            onClick={() => showToast("App download page is coming soon.")}
+          >
+            App
+          </button>
         </div>
       </div>
     </aside>

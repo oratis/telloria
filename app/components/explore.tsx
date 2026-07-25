@@ -77,7 +77,8 @@ const BASE_CARDS: Omit<CharacterCard, "id" | "chats" | "likes">[] = [
   {
     characterId: "koharu",
     name: "Sophia",
-    description: "A sharp mentor who rewrites your choices into better endings.",
+    description:
+      "A sharp mentor who rewrites your choices into better endings.",
     tags: ["Sci-Fi", "Drama"],
     image:
       "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=80",
@@ -113,7 +114,8 @@ const BASE_CARDS: Omit<CharacterCard, "id" | "chats" | "likes">[] = [
   {
     characterId: "your-six-stepsisters",
     name: "Lorna Dane",
-    description: "A cosmic traveler who can bend stories by asking one question.",
+    description:
+      "A cosmic traveler who can bend stories by asking one question.",
     tags: ["Fantasy", "Adventure"],
     image:
       "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80",
@@ -161,7 +163,8 @@ const BASE_CARDS: Omit<CharacterCard, "id" | "chats" | "likes">[] = [
   {
     characterId: "kim-taehyung",
     name: "Nora Vale",
-    description: "A poet who turns your memories into interactive constellations.",
+    description:
+      "A poet who turns your memories into interactive constellations.",
     tags: ["Romance", "Fantasy"],
     image:
       "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
@@ -172,7 +175,11 @@ const BASE_CARDS: Omit<CharacterCard, "id" | "chats" | "likes">[] = [
   },
 ];
 
-const BOTTOM_TABS: { key: BottomTab; label: string; icon: TelloriaNavIconName }[] = [
+const BOTTOM_TABS: {
+  key: BottomTab;
+  label: string;
+  icon: TelloriaNavIconName;
+}[] = [
   { key: "home", label: "Explore", icon: "explore" },
   { key: "scene", label: "Scene", icon: "scene" },
   { key: "create", label: "Create", icon: "create" },
@@ -193,7 +200,10 @@ function buildCards(start: number, count: number): CharacterCard[] {
     return {
       ...base,
       id: `card-${seed}`,
-      name: seed >= BASE_CARDS.length ? `${base.name} ${Math.floor(seed / 10) + 1}` : base.name,
+      name:
+        seed >= BASE_CARDS.length
+          ? `${base.name} ${Math.floor(seed / 10) + 1}`
+          : base.name,
       chats: 4_900 + ((seed * 37_019) % 8_100_000),
       likes: 320 + ((seed * 9_973) % 3_100_000),
     };
@@ -245,9 +255,9 @@ function CharacterTile(props: {
         {compact && <h3>{card.name}</h3>}
         {!compact && <p>{card.description}</p>}
         <div className={styles["card-tags"]}>
-          {compact ? card.tags.slice(0, 2).join(" / ") : card.tags.slice(0, 3).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
+          {compact
+            ? card.tags.slice(0, 2).join(" / ")
+            : card.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
         </div>
         <div className={styles["card-stats"]}>
           <span>◯ {compactCount(card.chats)}</span>
@@ -280,7 +290,9 @@ export function ExplorePage() {
     return cards.filter((card) => {
       const tagMatch = activeTag === "All" || card.tags.includes(activeTag);
       const feedMatch = !isMobile || card.feed === activeFeed;
-      const text = `${card.name} ${card.description} ${card.tags.join(" ")} ${card.author}`.toLowerCase();
+      const text = `${card.name} ${card.description} ${card.tags.join(" ")} ${
+        card.author
+      }`.toLowerCase();
       return tagMatch && feedMatch && (!keyword || text.includes(keyword));
     });
   }, [activeFeed, activeTag, cards, isMobile, query]);
@@ -314,7 +326,7 @@ export function ExplorePage() {
   }, [loadMore]);
 
   const openCharacter = (characterId: string) => {
-    navigate(`${Path.SceneChat}/${characterId}`);
+    navigate(`${Path.Character}/${characterId}`);
   };
 
   const onBottomTabClick = (tab: BottomTab) => {
@@ -405,7 +417,10 @@ export function ExplorePage() {
           {isMobile && (
             <div
               className={styles["pull-indicator"]}
-              style={{ height: `${pullDistance}px`, opacity: pullDistance > 8 ? 1 : 0 }}
+              style={{
+                height: `${pullDistance}px`,
+                opacity: pullDistance > 8 ? 1 : 0,
+              }}
             >
               {isRefreshing ? "Refreshing..." : "Pull to refresh"}
             </div>
@@ -419,20 +434,22 @@ export function ExplorePage() {
 
           <div className={styles["tag-row"]}>
             <div className={styles["tag-scroll"]}>
-              {isMobile && FEEDS.map((feed) => (
-                <button
-                  key={feed.key}
-                  className={clsx(styles["tag-chip"], {
-                    [styles.active]: activeFeed === feed.key && activeTag === "All",
-                  })}
-                  onClick={() => {
-                    setActiveFeed(feed.key);
-                    setActiveTag("All");
-                  }}
-                >
-                  {feed.label}
-                </button>
-              ))}
+              {isMobile &&
+                FEEDS.map((feed) => (
+                  <button
+                    key={feed.key}
+                    className={clsx(styles["tag-chip"], {
+                      [styles.active]:
+                        activeFeed === feed.key && activeTag === "All",
+                    })}
+                    onClick={() => {
+                      setActiveFeed(feed.key);
+                      setActiveTag("All");
+                    }}
+                  >
+                    {feed.label}
+                  </button>
+                ))}
               {isMobile && <span className={styles["tag-divider"]} />}
               {TAGS.map((tag) => (
                 <button
@@ -460,16 +477,22 @@ export function ExplorePage() {
             )}
           </div>
 
-          {isMobile && activeFeed === "for-you" && activeTag === "All" && !query && (
-            <button className={styles["game-entry"]} onClick={() => showToast("Game Rooms joins PR 2.")}>
-              <span className={styles["game-icon"]}>⌘</span>
-              <span>
-                <strong>Game rooms</strong>
-                <small>AI hosts · fills the table · starts instantly</small>
-              </span>
-              <em>Start a game ›</em>
-            </button>
-          )}
+          {isMobile &&
+            activeFeed === "for-you" &&
+            activeTag === "All" &&
+            !query && (
+              <button
+                className={styles["game-entry"]}
+                onClick={() => navigate(Path.Games)}
+              >
+                <span className={styles["game-icon"]}>⌘</span>
+                <span>
+                  <strong>Game rooms</strong>
+                  <small>AI hosts · fills the table · starts instantly</small>
+                </span>
+                <em>Start a game ›</em>
+              </button>
+            )}
 
           {isMobile || activeTag !== "All" || query ? (
             renderGrid(visibleCards, isMobile)
@@ -516,7 +539,10 @@ export function ExplorePage() {
               onClick={() => onBottomTabClick(tab.key)}
               aria-current={tab.key === "home" ? "page" : undefined}
             >
-              <TelloriaNavIcon name={tab.icon} className={styles["bottom-icon"]} />
+              <TelloriaNavIcon
+                name={tab.icon}
+                className={styles["bottom-icon"]}
+              />
               <small>{tab.label}</small>
             </button>
           ))}

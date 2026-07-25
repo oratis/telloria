@@ -1,10 +1,18 @@
 .page {
   height: 100%;
+  height: 100dvh;
   width: 100%;
   display: flex;
-  background:
-    radial-gradient(circle at 65% 10%, rgba(84, 110, 255, 0.2), transparent 32%),
-    radial-gradient(circle at 35% 30%, rgba(255, 149, 94, 0.12), transparent 36%),
+  background: radial-gradient(
+      circle at 65% 10%,
+      rgba(84, 110, 255, 0.2),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(255, 149, 94, 0.12),
+      transparent 36%
+    ),
     #070a12;
   color: #eef2ff;
   overflow: hidden;
@@ -46,7 +54,12 @@
 .divider {
   height: 1px;
   margin: 14px 8px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
 }
 
 .action-group {
@@ -275,7 +288,11 @@
   height: 38px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.11),
+    rgba(255, 255, 255, 0.03)
+  );
   color: #ebf0ff;
   font-size: 13px;
   padding: 0 15px;
@@ -454,7 +471,7 @@
 
 .composer-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
   gap: 8px;
 
   input {
@@ -478,6 +495,12 @@
     padding: 0 14px;
     cursor: pointer;
   }
+}
+
+.recording {
+  color: #17160c !important;
+  border-color: #f4d84a !important;
+  background: #f4d84a !important;
 }
 
 .send-btn {
@@ -521,7 +544,11 @@
 .settings-hero-mask {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(5, 8, 14, 0.95) 100%);
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgba(5, 8, 14, 0.95) 100%
+  );
 }
 
 .settings-hero-info {
@@ -640,22 +667,41 @@
   }
 
   .center {
+    width: 100%;
+    max-width: 100vw;
     border-right: 0;
+    overflow: hidden;
   }
 
   .topbar {
     height: 66px;
+    gap: 6px;
     padding: 0 10px;
+    overflow: hidden;
   }
 
   .topbar-left {
+    min-width: 0;
+    flex: 1;
+
     img {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
+    }
+
+    > div {
+      min-width: 0;
     }
 
     h2 {
       font-size: 20px;
+    }
+
+    h2,
+    p {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     p {
@@ -663,14 +709,32 @@
     }
   }
 
+  .topbar-actions {
+    flex: none;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .topbar-actions > button:nth-child(2),
+  .topbar-actions > button:nth-child(3) {
+    display: none;
+  }
+
+  .topbar-actions > button:first-child > span:nth-child(2) {
+    display: none;
+  }
+
   .action-btn {
     height: 34px;
-    padding: 0 10px;
+    min-width: 34px;
+    padding: 0 8px;
     font-size: 12px;
   }
 
   .thread {
-    padding: 12px 10px 96px;
+    padding: 12px 10px 132px;
   }
 
   .character-card {
@@ -712,39 +776,39 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: calc(70px + env(safe-area-inset-bottom));
+    bottom: calc(
+      var(--telloria-keyboard-offset, 0px) + env(safe-area-inset-bottom)
+    );
+    z-index: 70;
     padding: 8px 10px;
-    background: linear-gradient(180deg, rgba(7, 10, 17, 0.6), rgba(7, 10, 17, 0.96) 25%);
+    background: linear-gradient(
+      180deg,
+      rgba(7, 10, 17, 0.6),
+      rgba(7, 10, 17, 0.96) 25%
+    );
   }
 
   .composer-row {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) repeat(4, auto);
 
     input,
     button {
       height: 44px;
       font-size: 13px;
     }
+
+    input {
+      min-width: 0;
+    }
+  }
+
+  .composer-row button:not(.send-btn) {
+    width: 44px;
+    padding: 0;
   }
 
   .disclaimer {
     font-size: 12px;
-  }
-
-  .mobile-bottom {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    z-index: 60;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(17, 19, 29, 0.95);
-    backdrop-filter: blur(12px);
-    padding: 8px;
   }
 
   .bottom-tab {
@@ -785,13 +849,14 @@
     inset: 0;
     z-index: 80;
     background: rgba(0, 0, 0, 0.4);
-    display: block;
+    display: none;
+    overflow: hidden;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s ease;
   }
 
   .mobile-settings-overlay.open {
+    display: block;
     opacity: 1;
     pointer-events: auto;
   }
@@ -800,8 +865,6 @@
     margin-left: auto;
     width: min(90vw, 360px);
     height: 100%;
-    transform: translateX(100%);
-    transition: transform 0.24s ease;
     background: #070b13;
   }
 

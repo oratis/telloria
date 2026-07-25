@@ -48,6 +48,7 @@ export enum Path {
   Scene = "/scene",
   Gacha = "/gacha",
   Feed = "/feed",
+  Character = "/character",
   SceneChat = "/scene-chat",
   Profile = "/profile",
   Subscribe = "/subscribe",

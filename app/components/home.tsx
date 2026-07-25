@@ -100,9 +100,19 @@ const SceneChatPage = dynamic(
   },
 );
 
-const ProfilePage = dynamic(async () => (await import("./profile")).ProfilePage, {
-  loading: () => <Loading noLogo />,
-});
+const ProfilePage = dynamic(
+  async () => (await import("./profile")).ProfilePage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
+
+const CharacterPage = dynamic(
+  async () => (await import("./character")).CharacterPage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
 
 const SubscribePage = dynamic(
   async () => (await import("./subscribe")).SubscribePage,
@@ -204,6 +214,8 @@ function Screen() {
   const isProfile =
     location.pathname === Path.Profile ||
     location.pathname.startsWith(Path.Profile + "/");
+  const isCharacter = location.pathname.startsWith(Path.Character + "/");
+  const isCreate = location.pathname === Path.NewChat;
   const isSubscribe = location.pathname === Path.Subscribe;
   const isParityHub = [
     Path.Games,
@@ -224,6 +236,8 @@ function Screen() {
     isSubscribe ||
     isSceneChat ||
     isProfile ||
+    isCharacter ||
+    isCreate ||
     isParityHub;
   const shouldTightBorder =
     getClientConfig()?.isApp || (config.tightBorder && !isMobileScreen);
@@ -245,6 +259,8 @@ function Screen() {
     if (isScene) return <ScenePage />;
     if (isSceneChat) return <SceneChatPage />;
     if (isProfile) return <ProfilePage />;
+    if (isCharacter) return <CharacterPage />;
+    if (isCreate) return <NewChat />;
     if (isSubscribe) return <SubscribePage />;
     if (isParityHub) return <ParityHubPage />;
     if (isSd) return <Sd />;

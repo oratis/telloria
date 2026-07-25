@@ -1,0 +1,62 @@
+import { Path } from "../app/constant";
+import {
+  LOREBOOK_ENTRY_TYPES,
+  createDefaultLorebook,
+  readLorebook,
+  writeLorebook,
+} from "../app/data/lorebook";
+
+describe("Telloria Web parity contracts", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  test("exposes the primary Cuddler-compatible user routes", () => {
+    expect([
+      Path.Explore,
+      Path.Games,
+      Path.Scene,
+      Path.Gacha,
+      Path.Feed,
+      Path.Character,
+      Path.Profile,
+    ]).toEqual([
+      "/explore",
+      "/games",
+      "/scene",
+      "/gacha",
+      "/feed",
+      "/character",
+      "/profile",
+    ]);
+  });
+
+  test("supports all nine lorebook entry types", () => {
+    expect(LOREBOOK_ENTRY_TYPES).toEqual([
+      "character",
+      "location",
+      "faction",
+      "item",
+      "event",
+      "rule",
+      "relationship",
+      "secret",
+      "other",
+    ]);
+  });
+
+  test("persists lorebook visibility and entries locally", () => {
+    const lorebook = createDefaultLorebook("Miko");
+    lorebook.visibility = "hint";
+    lorebook.entries[0].title = "Changed title";
+
+    writeLorebook("miko", lorebook);
+
+    const saved = readLorebook("miko", "Miko");
+    expect(saved).toMatchObject({
+      name: "Miko's world",
+      visibility: "hint",
+    });
+    expect(saved.entries[0]).toMatchObject({ title: "Changed title" });
+  });
+});
