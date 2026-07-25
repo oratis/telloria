@@ -235,7 +235,7 @@ function MobileNavigation() {
       { label: "Explore", icon: "explore", target: Path.Explore },
       { label: "Scene", icon: "scene", target: Path.Scene },
       { label: "Create", icon: "create", target: Path.NewChat },
-      { label: "Inbox", icon: "chats", target: Path.Chat },
+      { label: "Inbox", icon: "chats", target: Path.Inbox },
       { label: "Profile", icon: "profile", target: Path.Profile },
     ];
 

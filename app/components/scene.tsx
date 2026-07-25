@@ -207,7 +207,7 @@ export function ScenePage() {
       return;
     }
     if (tab === "chats") {
-      navigate(Path.Chat);
+      navigate(Path.Inbox);
       return;
     }
   };

@@ -2,8 +2,11 @@
   height: 100%;
   width: 100%;
   display: flex;
-  background:
-    radial-gradient(circle at 90% 0%, rgba(118, 157, 255, 0.22), transparent 38%),
+  background: radial-gradient(
+      circle at 90% 0%,
+      rgba(118, 157, 255, 0.22),
+      transparent 38%
+    ),
     radial-gradient(circle at 8% 18%, rgba(255, 188, 98, 0.22), transparent 42%),
     #05070d;
   color: #f3f7ff;
@@ -105,15 +108,18 @@
   margin-top: 22px;
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
 }
 
 .plan {
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+  background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.03)
+    ),
     #09101d;
   padding: 16px;
   display: flex;
@@ -123,8 +129,11 @@
 
 .plan.featured {
   border-color: rgba(252, 214, 137, 0.6);
-  background:
-    linear-gradient(160deg, rgba(252, 218, 138, 0.18), rgba(122, 164, 255, 0.12)),
+  background: linear-gradient(
+      160deg,
+      rgba(252, 218, 138, 0.18),
+      rgba(122, 164, 255, 0.12)
+    ),
     #0b121f;
   box-shadow: 0 14px 36px rgba(250, 198, 87, 0.12);
 }

@@ -49,8 +49,7 @@ export const PROFILE_USERS: ProfileUser[] = [
     handle: "@The_Storytelling_Fae",
     avatar:
       "https://images.unsplash.com/photo-1542204625-de293a0fdd9b?auto=format&fit=crop&w=500&q=80",
-    bio:
-      "I don't stick to one theme. I make scenes and bots based on what inspires me, with clean internal consistency.",
+    bio: "I don't stick to one theme. I make scenes and bots based on what inspires me, with clean internal consistency.",
     followers: 120,
     following: 0,
     interactions: 890,
@@ -275,8 +274,13 @@ export const PROFILE_TABS: { key: ProfileAssetTab; label: string }[] = [
 
 export const OWNER_FEATURES: ProfileFeature[] = [
   { id: "settings", title: "Settings", hint: "Manage account and preferences" },
-  { id: "wallet", title: "Wallet", hint: "Check credits and usage" },
-  { id: "insights", title: "Insights", hint: "View performance analytics" },
+  {
+    id: "membership",
+    title: "Membership",
+    hint: "Plan, limits and unlocked models",
+  },
+  { id: "wallet", title: "Credits", hint: "Check balance and usage" },
+  { id: "inbox", title: "Inbox", hint: "Chats and creator messages" },
   { id: "drafts", title: "Drafts", hint: "Continue unpublished creations" },
 ];
 
@@ -284,7 +288,11 @@ export const GUEST_FEATURES: ProfileFeature[] = [
   { id: "follow", title: "Follow", hint: "Get updates on new creations" },
   { id: "share", title: "Share Profile", hint: "Send this creator to friends" },
   { id: "report", title: "Report", hint: "Report abusive or unsafe content" },
-  { id: "collections", title: "Collections", hint: "Explore creator's highlights" },
+  {
+    id: "collections",
+    title: "Collections",
+    hint: "Explore creator's highlights",
+  },
 ];
 
 export function formatCompact(value: number) {

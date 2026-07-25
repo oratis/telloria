@@ -334,7 +334,7 @@ export function ExplorePage() {
     if (tab === "scene") return navigate(Path.Scene);
     if (tab === "create") return navigate(Path.NewChat);
     if (tab === "profile") return navigate(Path.Profile);
-    navigate(Path.Chat);
+    navigate(Path.Inbox);
   };
 
   const onPullStart = (event: React.TouchEvent<HTMLDivElement>) => {

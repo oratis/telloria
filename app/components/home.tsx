@@ -128,6 +128,13 @@ const ParityHubPage = dynamic(
   },
 );
 
+const AccountHubPage = dynamic(
+  async () => (await import("./account-hub")).AccountHubPage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
+
 export function useSwitchTheme() {
   const config = useAppConfig();
 
@@ -216,6 +223,12 @@ function Screen() {
     location.pathname.startsWith(Path.Profile + "/");
   const isCharacter = location.pathname.startsWith(Path.Character + "/");
   const isCreate = location.pathname === Path.NewChat;
+  const isAccountHub = [
+    Path.Inbox,
+    Path.Membership,
+    Path.Credits,
+    Path.Settings,
+  ].includes(location.pathname as Path);
   const isSubscribe = location.pathname === Path.Subscribe;
   const isParityHub = [
     Path.Games,
@@ -238,6 +251,7 @@ function Screen() {
     isProfile ||
     isCharacter ||
     isCreate ||
+    isAccountHub ||
     isParityHub;
   const shouldTightBorder =
     getClientConfig()?.isApp || (config.tightBorder && !isMobileScreen);
@@ -261,6 +275,7 @@ function Screen() {
     if (isProfile) return <ProfilePage />;
     if (isCharacter) return <CharacterPage />;
     if (isCreate) return <NewChat />;
+    if (isAccountHub) return <AccountHubPage />;
     if (isSubscribe) return <SubscribePage />;
     if (isParityHub) return <ParityHubPage />;
     if (isSd) return <Sd />;
@@ -284,7 +299,7 @@ function Screen() {
             <Route path={Path.Plugins} element={<PluginPage />} />
             <Route path={Path.SearchChat} element={<SearchChat />} />
             <Route path={Path.Chat} element={<Chat />} />
-            <Route path={Path.Settings} element={<Settings />} />
+            <Route path={Path.AdvancedSettings} element={<Settings />} />
             <Route path={Path.McpMarket} element={<McpMarketPage />} />
           </Routes>
         </WindowContent>

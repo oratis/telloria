@@ -25,7 +25,11 @@ import styles from "./profile.module.scss";
 
 type BottomTab = "home" | "scene" | "create" | "profile" | "chats";
 
-const BOTTOM_TABS: { key: BottomTab; label: string; icon: TelloriaNavIconName }[] = [
+const BOTTOM_TABS: {
+  key: BottomTab;
+  label: string;
+  icon: TelloriaNavIconName;
+}[] = [
   { key: "home", label: "Home", icon: "explore" },
   { key: "scene", label: "Scene", icon: "scene" },
   { key: "create", label: "Create", icon: "create" },
@@ -48,13 +52,19 @@ export function ProfilePage() {
   const [activeBottom, setActiveBottom] = useState<BottomTab>("profile");
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [displayName, setDisplayName] = useState("");
+  const [profileBio, setProfileBio] = useState("");
 
   const viewedProfileId = useMemo(() => {
     const parsed = parseProfileId(location.pathname);
     return parsed || CURRENT_USER_ID;
   }, [location.pathname]);
 
-  const user = useMemo(() => getProfileUserById(viewedProfileId), [viewedProfileId]);
+  const user = useMemo(
+    () => getProfileUserById(viewedProfileId),
+    [viewedProfileId],
+  );
   const isOwner = viewedProfileId === CURRENT_USER_ID;
 
   const assetItems = useMemo(
@@ -69,6 +79,8 @@ export function ProfilePage() {
   useEffect(() => {
     setAssetTab("character");
     setIsFollowing(false);
+    setDisplayName(user.name);
+    setProfileBio(user.bio);
   }, [user.id]);
 
   const featureItems = isOwner ? OWNER_FEATURES : GUEST_FEATURES;
@@ -92,13 +104,29 @@ export function ProfilePage() {
       return;
     }
     if (tab === "chats") {
-      navigate(`${Path.SceneChat}/${firstChatCharacter}`);
+      navigate(Path.Inbox);
     }
   };
 
   const onFeatureClick = (featureId: string) => {
     if (featureId === "settings") {
       navigate(Path.Settings);
+      return;
+    }
+    if (featureId === "membership") {
+      navigate(Path.Membership);
+      return;
+    }
+    if (featureId === "wallet") {
+      navigate(Path.Credits);
+      return;
+    }
+    if (featureId === "inbox") {
+      navigate(Path.Inbox);
+      return;
+    }
+    if (featureId === "drafts") {
+      navigate(Path.NewChat);
       return;
     }
     if (featureId === "follow") {
@@ -108,7 +136,9 @@ export function ProfilePage() {
     showToast("This feature will be connected soon.");
   };
 
-  const sidePanel = <TelloriaSidebar onNavigate={() => setMobileDrawerOpen(false)} />;
+  const sidePanel = (
+    <TelloriaSidebar onNavigate={() => setMobileDrawerOpen(false)} />
+  );
 
   return (
     <div className={styles.page}>
@@ -118,11 +148,16 @@ export function ProfilePage() {
         {isMobile && (
           <header className={styles["mobile-top"]}>
             {!isOwner && (
-              <button className={styles["mobile-icon"]} onClick={() => navigate(Path.Profile)}>
+              <button
+                className={styles["mobile-icon"]}
+                onClick={() => navigate(Path.Profile)}
+              >
                 ←
               </button>
             )}
-            <div className={styles["mobile-name"]}>{user.name}</div>
+            <div className={styles["mobile-name"]}>
+              {displayName || user.name}
+            </div>
             <div className={styles["mobile-actions"]}>
               <button className={styles["mobile-icon"]}>C</button>
               <button className={styles["mobile-icon"]}>⌕</button>
@@ -140,7 +175,7 @@ export function ProfilePage() {
         <div className={styles["content-scroll"]}>
           <section className={styles["profile-block"]}>
             <img className={styles.avatar} src={user.avatar} alt={user.name} />
-            <h1>{user.name}</h1>
+            <h1>{displayName || user.name}</h1>
             <p>{user.handle}</p>
 
             <div className={styles.stats}>
@@ -149,11 +184,15 @@ export function ProfilePage() {
                 <span>followers</span>
               </div>
               <div>
-                <strong>{formatCompact(isOwner ? user.following : user.interactions)}</strong>
+                <strong>
+                  {formatCompact(isOwner ? user.following : user.interactions)}
+                </strong>
                 <span>{isOwner ? "following" : "interactions"}</span>
               </div>
               <div>
-                <strong>{formatCompact(isOwner ? user.interactions : user.creations)}</strong>
+                <strong>
+                  {formatCompact(isOwner ? user.interactions : user.creations)}
+                </strong>
                 <span>{isOwner ? "interactions" : "creations"}</span>
               </div>
             </div>
@@ -161,8 +200,12 @@ export function ProfilePage() {
             <div className={styles["profile-actions"]}>
               {isOwner ? (
                 <>
-                  <button onClick={() => showToast("Edit profile is coming soon.")}>Edit Profile</button>
-                  <button onClick={() => showToast("Profile link copied.")}>Share Profile</button>
+                  <button onClick={() => setEditOpen(true)}>
+                    Edit Profile
+                  </button>
+                  <button onClick={() => showToast("Profile link copied.")}>
+                    Share Profile
+                  </button>
                   <button onClick={() => navigate(Path.Settings)}>⚙</button>
                 </>
               ) : (
@@ -170,13 +213,17 @@ export function ProfilePage() {
                   <button onClick={() => setIsFollowing((prev) => !prev)}>
                     {isFollowing ? "Following" : "Follow"}
                   </button>
-                  <button onClick={() => showToast("Profile link copied.")}>Share</button>
-                  <button onClick={() => showToast("Report submitted.")}>Report</button>
+                  <button onClick={() => showToast("Profile link copied.")}>
+                    Share
+                  </button>
+                  <button onClick={() => showToast("Report submitted.")}>
+                    Report
+                  </button>
                 </>
               )}
             </div>
 
-            <div className={styles.bio}>{user.bio}</div>
+            <div className={styles.bio}>{profileBio || user.bio}</div>
           </section>
 
           <section className={styles["feature-block"]}>
@@ -189,7 +236,9 @@ export function ProfilePage() {
                   onClick={() => onFeatureClick(feature.id)}
                 >
                   <strong>
-                    {feature.id === "follow" && isFollowing ? "Following" : feature.title}
+                    {feature.id === "follow" && isFollowing
+                      ? "Following"
+                      : feature.title}
                   </strong>
                   <span>{feature.hint}</span>
                 </button>
@@ -215,7 +264,15 @@ export function ProfilePage() {
 
             <div className={styles["asset-list"]}>
               {assetItems.map((asset) => (
-                <article key={asset.id} className={styles["asset-card"]}>
+                <article
+                  key={asset.id}
+                  className={styles["asset-card"]}
+                  onClick={() =>
+                    assetTab === "scene"
+                      ? navigate(Path.Scene)
+                      : navigate(`${Path.Character}/${firstChatCharacter}`)
+                  }
+                >
                   <img src={asset.cover} alt={asset.title} />
                   <div className={styles["asset-info"]}>
                     <h3>{asset.title}</h3>
@@ -228,7 +285,10 @@ export function ProfilePage() {
                   </div>
                   <button
                     className={styles["asset-more"]}
-                    onClick={() => showToast("More actions are coming soon.")}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      showToast("Asset actions opened.");
+                    }}
                   >
                     ⋯
                   </button>
@@ -251,7 +311,10 @@ export function ProfilePage() {
                 })}
                 onClick={() => onBottomTabClick(tab.key)}
               >
-                <TelloriaNavIcon name={tab.icon} className={styles["bottom-icon"]} />
+                <TelloriaNavIcon
+                  name={tab.icon}
+                  className={styles["bottom-icon"]}
+                />
                 <small>{tab.label}</small>
               </button>
             ))}
@@ -263,11 +326,64 @@ export function ProfilePage() {
             })}
             onClick={() => setMobileDrawerOpen(false)}
           >
-            <div className={styles["mobile-drawer"]} onClick={(event) => event.stopPropagation()}>
+            <div
+              className={styles["mobile-drawer"]}
+              onClick={(event) => event.stopPropagation()}
+            >
               {sidePanel}
             </div>
           </div>
         </>
+      )}
+
+      {editOpen && (
+        <div
+          className={styles["edit-backdrop"]}
+          onClick={() => setEditOpen(false)}
+        >
+          <section
+            className={styles["edit-dialog"]}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edit-profile-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header>
+              <div>
+                <small>PROFILE</small>
+                <h2 id="edit-profile-title">Edit profile</h2>
+              </div>
+              <button
+                aria-label="Close edit profile"
+                onClick={() => setEditOpen(false)}
+              >
+                ×
+              </button>
+            </header>
+            <label>
+              Display name
+              <input
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                maxLength={40}
+              />
+            </label>
+            <label>
+              Bio
+              <textarea
+                value={profileBio}
+                onChange={(event) => setProfileBio(event.target.value)}
+                maxLength={240}
+              />
+            </label>
+            <button
+              className={styles["save-profile"]}
+              onClick={() => setEditOpen(false)}
+            >
+              Save profile
+            </button>
+          </section>
+        </div>
       )}
     </div>
   );

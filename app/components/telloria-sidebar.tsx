@@ -49,7 +49,15 @@ function resolveMenu(pathname: string): TelloriaMenuItem {
   if (pathname === Path.Profile || pathname.startsWith(Path.Profile + "/")) {
     return "profile";
   }
-  if (pathname === Path.Settings) return "profile";
+  if (
+    pathname === Path.Settings ||
+    pathname === Path.Membership ||
+    pathname === Path.Credits ||
+    pathname === Path.Inbox ||
+    pathname.startsWith(Path.AdvancedSettings)
+  ) {
+    return "profile";
+  }
   if (pathname === Path.Home || pathname === Path.Explore) return "explore";
   if (pathname.startsWith(Path.Character + "/")) return "explore";
   return "explore";

@@ -14,7 +14,7 @@ type Feature = {
 };
 
 type Plan = {
-  id: "free" | "plus" | "ultra";
+  id: "free" | "lite" | "pro" | "ultra";
   title: string;
   subtitle: string;
   monthlyPrice: number;
@@ -29,7 +29,12 @@ const CYCLES: {
   multiplier: number;
 }[] = [
   { id: "monthly", label: "Monthly", periodLabel: "month", multiplier: 1 },
-  { id: "quarterly", label: "Quarterly", periodLabel: "quarter", multiplier: 3 },
+  {
+    id: "quarterly",
+    label: "Quarterly",
+    periodLabel: "quarter",
+    multiplier: 3,
+  },
   { id: "yearly", label: "Yearly", periodLabel: "year", multiplier: 12 },
 ];
 
@@ -48,9 +53,23 @@ const PLANS: Plan[] = [
     ],
   },
   {
-    id: "plus",
-    title: "Plus",
-    subtitle: "Unlock advanced features",
+    id: "lite",
+    title: "Lite",
+    subtitle: "More room for everyday stories",
+    monthlyPrice: 4.9,
+    features: [
+      { title: "40 Daily Credits" },
+      { title: "Ad Free Experience" },
+      { title: "Extended Context Memory" },
+      { title: "10 Daily voice messages" },
+      { title: "10 Daily smart replies" },
+      { title: "5 Character Slots" },
+    ],
+  },
+  {
+    id: "pro",
+    title: "Pro",
+    subtitle: "Unlock advanced creation features",
     monthlyPrice: 9.9,
     featured: true,
     features: [
@@ -122,7 +141,8 @@ const PLANS: Plan[] = [
       },
       {
         title: "Unlimited Chat",
-        detail: "High-frequency, lag-free conversations whenever inspiration strikes.",
+        detail:
+          "High-frequency, lag-free conversations whenever inspiration strikes.",
       },
       {
         title: "Custom Model Tuning",
@@ -131,7 +151,8 @@ const PLANS: Plan[] = [
       },
       {
         title: "Full Bot Memory Builder",
-        detail: "Craft a rich persona with detailed backstory and layered relationships.",
+        detail:
+          "Craft a rich persona with detailed backstory and layered relationships.",
       },
       {
         title: "Member-Only Visuals",
@@ -178,7 +199,10 @@ export function SubscribePage() {
 
       <div className={styles["subscribe-main"]}>
         <header className={styles.header}>
-          <button className={styles["back-button"]} onClick={() => navigate(Path.Home)}>
+          <button
+            className={styles["back-button"]}
+            onClick={() => navigate(Path.Home)}
+          >
             ← Back
           </button>
           <div className={styles.brand}>Tale+</div>
@@ -206,7 +230,9 @@ export function SubscribePage() {
 
           <section className={styles["plans-grid"]}>
             {PLANS.map((plan) => {
-              const cyclePrice = Number((plan.monthlyPrice * activeCycle.multiplier).toFixed(1));
+              const cyclePrice = Number(
+                (plan.monthlyPrice * activeCycle.multiplier).toFixed(1),
+              );
 
               return (
                 <article
@@ -222,16 +248,22 @@ export function SubscribePage() {
 
                   <div className={styles["plan-price"]}>
                     <span className={styles["price-sign"]}>$</span>
-                    <span className={styles["price-value"]}>{formatPrice(cyclePrice)}</span>
-                    <span className={styles["price-period"]}>/{activeCycle.periodLabel}</span>
+                    <span className={styles["price-value"]}>
+                      {formatPrice(cyclePrice)}
+                    </span>
+                    <span className={styles["price-period"]}>
+                      /{activeCycle.periodLabel}
+                    </span>
                   </div>
 
                   <div className={styles["plan-note"]}>
                     {plan.monthlyPrice === 0
                       ? "Always free"
                       : cycle === "monthly"
-                        ? `${plan.monthlyPrice.toFixed(1)} dollars /month`
-                        : `${plan.monthlyPrice.toFixed(1)} dollars /month billed ${activeCycle.label.toLowerCase()}`}
+                      ? `${plan.monthlyPrice.toFixed(1)} dollars /month`
+                      : `${plan.monthlyPrice.toFixed(
+                          1,
+                        )} dollars /month billed ${activeCycle.label.toLowerCase()}`}
                   </div>
 
                   <ul className={styles.benefits}>
