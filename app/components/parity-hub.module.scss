@@ -6,7 +6,7 @@
   color: #f5f5f2;
   background: radial-gradient(
       circle at 75% -10%,
-      rgba(255, 224, 92, 0.08),
+      rgba(var(--telloria-accent-rgb), 0.08),
       transparent 30%
     ),
     #080906;
@@ -26,7 +26,7 @@
 
   > span,
   > div > span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -72,12 +72,12 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
-  border: 1px solid rgba(244, 216, 74, 0.35);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.35);
   border-radius: 18px;
-  background: rgba(244, 216, 74, 0.08);
+  background: rgba(var(--telloria-accent-rgb), 0.08);
 
   small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -100,7 +100,7 @@
   display: grid;
   place-items: center;
   border-radius: 16px;
-  background: rgba(244, 216, 74, 0.12);
+  background: rgba(var(--telloria-accent-rgb), 0.12);
 }
 
 .roomIcon {
@@ -119,7 +119,7 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     color: #0d0e09;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 700;
     cursor: pointer;
   }
@@ -154,7 +154,7 @@
   }
 
   small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 10px;
     font-weight: 700;
   }
@@ -175,7 +175,7 @@
     margin-top: auto;
     padding: 18px 0 0;
     border: 0;
-    color: #f4d84a;
+    color: var(--telloria-accent);
     background: transparent;
     font-weight: 700;
     cursor: pointer;
@@ -220,10 +220,10 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  border: 1px solid rgba(244, 216, 74, 0.25);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.25);
   border-radius: 14px;
   color: #fff;
-  background: rgba(244, 216, 74, 0.06);
+  background: rgba(var(--telloria-accent-rgb), 0.06);
   text-align: left;
   cursor: pointer;
 
@@ -242,7 +242,7 @@
   }
 
   strong {
-    color: #f4d84a;
+    color: var(--telloria-accent);
   }
 }
 
@@ -258,13 +258,13 @@
   border-radius: 22px;
   background: radial-gradient(
       circle at 78% 20%,
-      rgba(244, 216, 74, 0.3),
+      rgba(var(--telloria-accent-rgb), 0.3),
       transparent 24%
     ),
     linear-gradient(120deg, #25220d, #10110d 55%, #16140a);
 
   small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-weight: 800;
     letter-spacing: 0.12em;
   }
@@ -285,7 +285,7 @@
     border: 0;
     border-radius: 999px;
     color: #14130b;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 800;
     cursor: pointer;
   }
@@ -336,7 +336,7 @@
     padding: 4px 8px;
     border-radius: 999px;
     color: #17150a;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-size: 10px;
     font-weight: 900;
   }
@@ -380,8 +380,8 @@
 
   button.active {
     color: #16150c;
-    border-color: #f4d84a;
-    background: #f4d84a;
+    border-color: var(--telloria-accent);
+    background: var(--telloria-accent);
   }
 }
 
@@ -413,7 +413,7 @@
   strong {
     margin-top: 5px;
     display: block;
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 13px;
   }
 
@@ -433,7 +433,7 @@
   place-items: center;
   border-radius: 50%;
   color: #18170e;
-  background: #f4d84a;
+  background: var(--telloria-accent);
   font-weight: 900;
 }
 
@@ -445,7 +445,7 @@
   text-align: center;
 
   > span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 36px;
   }
 
@@ -462,7 +462,7 @@
     padding: 0 16px;
     border: 0;
     border-radius: 999px;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 800;
     cursor: pointer;
   }
@@ -485,7 +485,7 @@
 
   > div {
     margin-bottom: 40px;
-    color: rgba(244, 216, 74, 0.68);
+    color: rgba(var(--telloria-accent-rgb), 0.68);
     font-size: 44px;
     font-weight: 900;
   }
@@ -508,7 +508,7 @@
     margin-top: auto;
     padding: 20px 0 0;
     border: 0;
-    color: #f4d84a;
+    color: var(--telloria-accent);
     background: transparent;
     text-align: left;
     font-weight: 800;
@@ -548,7 +548,7 @@
     padding: 0 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
-    color: #f4d84a;
+    color: var(--telloria-accent);
     background: transparent;
     cursor: pointer;
   }
@@ -612,7 +612,7 @@
   text-align: center;
 
   > small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-weight: 900;
     letter-spacing: 0.1em;
   }
@@ -633,7 +633,7 @@
   border: 0;
   border-radius: 999px;
   color: #14130b;
-  background: #f4d84a;
+  background: var(--telloria-accent);
   font-weight: 900;
   cursor: pointer;
 }
@@ -749,7 +749,7 @@
     }
 
     .createNav {
-      color: #f4d84a;
+      color: var(--telloria-accent);
     }
   }
 }

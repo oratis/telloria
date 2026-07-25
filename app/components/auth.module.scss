@@ -6,8 +6,16 @@
   flex-direction: column;
   overflow: hidden;
   background:
-    radial-gradient(circle at 70% 35%, rgba(164, 131, 70, 0.22), transparent 30%),
-    radial-gradient(circle at 42% 75%, rgba(103, 99, 255, 0.16), transparent 32%),
+    radial-gradient(
+      circle at 70% 35%,
+      rgba(var(--telloria-accent-rgb), 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 42% 75%,
+      rgba(var(--telloria-accent-rgb), 0.1),
+      transparent 32%
+    ),
     linear-gradient(150deg, #0d0f18 0%, #11131d 52%, #090b11 100%);
   color: #f3f4f6;
   font-family: "Avenir Next", "Poppins", "Helvetica Neue", sans-serif;
@@ -126,7 +134,12 @@
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background:
-    linear-gradient(115deg, rgba(251, 191, 36, 0.22) 0%, rgba(50, 74, 107, 0.45) 40%, rgba(11, 16, 25, 0.9) 100%),
+    linear-gradient(
+      115deg,
+      rgba(var(--telloria-accent-rgb), 0.22) 0%,
+      rgba(var(--telloria-accent-rgb), 0.1) 40%,
+      rgba(11, 16, 25, 0.9) 100%
+    ),
     linear-gradient(0deg, rgba(9, 12, 19, 0.68), rgba(9, 12, 19, 0.68));
   position: relative;
   overflow: hidden;
@@ -140,7 +153,11 @@
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(245, 215, 114, 0.48) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(var(--telloria-accent-rgb), 0.38) 0%,
+    transparent 70%
+  );
   filter: blur(18px);
 }
 

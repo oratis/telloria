@@ -4,10 +4,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid rgba(244, 216, 74, 0.3);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.3);
   border-radius: 999px;
-  color: #f4d84a;
-  background: rgba(244, 216, 74, 0.08);
+  color: var(--telloria-accent);
+  background: rgba(var(--telloria-accent-rgb), 0.08);
   font-size: 12px;
   font-weight: 750;
   cursor: pointer;
@@ -19,7 +19,7 @@
     place-items: center;
     border-radius: 50%;
     color: #15140b;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-size: 10px;
   }
 }
@@ -53,7 +53,7 @@
     gap: 16px;
 
     small {
-      color: #f4d84a;
+      color: var(--telloria-accent);
       font-size: 10px;
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -138,8 +138,8 @@
   span {
     padding: 3px 7px;
     border-radius: 999px;
-    color: #f4d84a;
-    background: rgba(244, 216, 74, 0.08);
+    color: var(--telloria-accent);
+    background: rgba(var(--telloria-accent-rgb), 0.08);
     font-size: 9px;
   }
 }
@@ -153,7 +153,7 @@
   text-align: center;
 
   > span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 30px;
   }
 
@@ -216,7 +216,7 @@
   }
 
   small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 9px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -234,7 +234,7 @@
   border: 0;
   border-radius: 999px;
   color: #17160c;
-  background: #f4d84a;
+  background: var(--telloria-accent);
   font-weight: 850;
   cursor: pointer;
 }
@@ -261,7 +261,7 @@
 
   > div button {
     border: 0;
-    color: #f4d84a;
+    color: var(--telloria-accent);
     background: transparent;
     font-weight: 800;
     cursor: pointer;
@@ -287,8 +287,8 @@
 
   > button.active {
     color: #fff;
-    border-color: rgba(244, 216, 74, 0.2);
-    background: rgba(244, 216, 74, 0.07);
+    border-color: rgba(var(--telloria-accent-rgb), 0.2);
+    background: rgba(var(--telloria-accent-rgb), 0.07);
   }
 }
 
@@ -378,7 +378,7 @@
   align-content: center;
 
   > span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 36px;
   }
 
@@ -391,7 +391,7 @@
     padding: 0 15px;
     border: 0;
     border-radius: 999px;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 800;
     cursor: pointer;
   }

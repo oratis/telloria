@@ -5,12 +5,12 @@
   display: flex;
   background: radial-gradient(
       circle at 65% 10%,
-      rgba(84, 110, 255, 0.2),
+      rgba(var(--telloria-accent-rgb), 0.18),
       transparent 32%
     ),
     radial-gradient(
       circle at 35% 30%,
-      rgba(255, 149, 94, 0.12),
+      rgba(var(--telloria-accent-rgb), 0.08),
       transparent 36%
     ),
     #070a12;
@@ -79,14 +79,14 @@
 }
 
 .primary-action {
-  background: linear-gradient(92deg, #fff9d5 0%, #ffd98d 100%);
-  color: #19150d;
+  background: var(--telloria-accent);
+  color: #fff;
 }
 
 .upgrade-action {
-  background: rgba(89, 111, 255, 0.2);
-  color: #dce5ff;
-  border: 1px solid rgba(149, 167, 255, 0.42);
+  background: rgba(var(--telloria-accent-rgb), 0.14);
+  color: var(--telloria-accent);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.42);
 }
 
 .menu-group {
@@ -163,8 +163,8 @@
 }
 
 .chat-item-active {
-  border-color: rgba(160, 181, 255, 0.66);
-  background: rgba(79, 106, 218, 0.18);
+  border-color: rgba(var(--telloria-accent-rgb), 0.66);
+  background: rgba(var(--telloria-accent-rgb), 0.18);
 }
 
 .chat-avatar {
@@ -172,7 +172,7 @@
   height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(200, 213, 255, 0.34);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.34);
 }
 
 .chat-name {
@@ -420,9 +420,9 @@
   }
 
   button.active {
-    border-color: rgba(170, 191, 255, 0.72);
+    border-color: rgba(var(--telloria-accent-rgb), 0.72);
     color: #fff;
-    background: rgba(85, 109, 203, 0.4);
+    background: rgba(var(--telloria-accent-rgb), 0.4);
   }
 }
 
@@ -499,8 +499,8 @@
 
 .recording {
   color: #17160c !important;
-  border-color: #f4d84a !important;
-  background: #f4d84a !important;
+  border-color: var(--telloria-accent) !important;
+  background: var(--telloria-accent) !important;
 }
 
 .send-btn {
@@ -598,8 +598,8 @@
 }
 
 .mode-chip.active {
-  background: rgba(128, 153, 255, 0.26);
-  border-color: rgba(170, 192, 255, 0.65);
+  background: rgba(var(--telloria-accent-rgb), 0.26);
+  border-color: rgba(var(--telloria-accent-rgb), 0.65);
 }
 
 .settings-item {
@@ -839,7 +839,7 @@
   }
 
   .bottom-tab.create-tab {
-    background: #f1f922;
+    background: var(--telloria-accent);
     color: #11140a;
     font-weight: 700;
   }

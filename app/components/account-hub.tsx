@@ -245,7 +245,7 @@ function MembershipPage() {
             className={styles.creditTile}
             onClick={() => navigate(Path.Credits)}
           >
-            <span>⚡</span>
+            <span aria-hidden="true">✦</span>
             <strong>
               36 <small>/ 100</small>
             </strong>
@@ -329,7 +329,9 @@ function CreditsPage() {
     >
       <section className={styles.balanceCard}>
         <small>AVAILABLE BALANCE</small>
-        <h2>⚡ {balance}</h2>
+        <h2>
+          <span aria-hidden="true">✦</span> {balance}
+        </h2>
         <p>
           Daily credits refill automatically. Preview packs remain on this
           device.

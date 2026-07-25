@@ -4,12 +4,12 @@
   display: flex;
   background: radial-gradient(
       circle at 78% 0%,
-      rgba(89, 128, 255, 0.16),
+      rgba(var(--telloria-accent-rgb), 0.16),
       transparent 34%
     ),
     radial-gradient(
       circle at 12% 20%,
-      rgba(255, 184, 100, 0.1),
+      rgba(var(--telloria-accent-rgb), 0.08),
       transparent 40%
     ),
     #05070d;
@@ -79,14 +79,14 @@
 }
 
 .primary-action {
-  background: linear-gradient(92deg, #fff9d5 0%, #ffd98d 100%);
-  color: #19150d;
+  background: var(--telloria-accent);
+  color: #fff;
 }
 
 .upgrade-action {
-  background: rgba(89, 111, 255, 0.2);
-  color: #dce5ff;
-  border: 1px solid rgba(149, 167, 255, 0.42);
+  background: rgba(var(--telloria-accent-rgb), 0.14);
+  color: var(--telloria-accent);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.42);
 }
 
 .menu-group {
@@ -169,8 +169,8 @@
   display: grid;
   place-items: center;
   font-size: 13px;
-  background: rgba(120, 145, 255, 0.2);
-  border: 1px solid rgba(182, 197, 255, 0.3);
+  background: rgba(var(--telloria-accent-rgb), 0.2);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.3);
 }
 
 .chat-name {
@@ -235,7 +235,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: radial-gradient(
       circle at 85% 0%,
-      rgba(135, 159, 255, 0.24),
+      rgba(var(--telloria-accent-rgb), 0.18),
       transparent 42%
     ),
     linear-gradient(120deg, rgba(13, 18, 30, 0.94), rgba(10, 14, 23, 0.86));
@@ -338,8 +338,8 @@
 
   button.active {
     color: #17160c;
-    border-color: #f4d84a;
-    background: #f4d84a;
+    border-color: var(--telloria-accent);
+    background: var(--telloria-accent);
   }
 }
 
@@ -359,7 +359,7 @@
   text-align: center;
 
   span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 42px;
   }
 
@@ -377,7 +377,7 @@
     padding: 0 15px;
     border: 0;
     border-radius: 999px;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 800;
     cursor: pointer;
   }
@@ -498,7 +498,7 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     color: #14130b;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 800;
     cursor: pointer;
   }
@@ -657,8 +657,8 @@
   .tale-entry {
     background: linear-gradient(
       110deg,
-      rgba(246, 223, 138, 0.34),
-      rgba(174, 203, 255, 0.28)
+      rgba(var(--telloria-accent-rgb), 0.34),
+      rgba(var(--telloria-accent-rgb), 0.18)
     );
     border-color: rgba(255, 255, 255, 0.26);
   }
@@ -792,7 +792,7 @@
   }
 
   .bottom-tab.create-tab {
-    background: #f1f922;
+    background: var(--telloria-accent);
     color: #11140a;
     font-weight: 700;
   }

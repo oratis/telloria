@@ -77,7 +77,7 @@
 
 .identity {
   > span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -130,13 +130,13 @@
 
   .primary {
     color: #16150b;
-    border-color: #f4d84a;
-    background: #f4d84a;
+    border-color: var(--telloria-accent);
+    background: var(--telloria-accent);
   }
 
   .following {
-    color: #f4d84a;
-    border-color: rgba(244, 216, 74, 0.45);
+    color: var(--telloria-accent);
+    border-color: rgba(var(--telloria-accent-rgb), 0.45);
   }
 }
 
@@ -181,7 +181,7 @@
 .about blockquote {
   margin: 18px 0;
   padding-left: 16px;
-  border-left: 2px solid #f4d84a;
+  border-left: 2px solid var(--telloria-accent);
   color: #fff;
   font-size: 18px;
   line-height: 1.55;
@@ -209,7 +209,7 @@
 
 .creator {
   > small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -229,7 +229,7 @@
     place-items: center;
     border-radius: 50%;
     color: #16150b;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 900;
   }
 
@@ -264,12 +264,12 @@
   gap: 20px;
   background: linear-gradient(
     110deg,
-    rgba(244, 216, 74, 0.1),
+    rgba(var(--telloria-accent-rgb), 0.1),
     rgba(255, 255, 255, 0.025)
   );
 
   small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -284,7 +284,7 @@
     padding: 0 18px;
     border: 0;
     border-radius: 999px;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 850;
     white-space: nowrap;
     cursor: pointer;

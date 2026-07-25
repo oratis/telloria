@@ -6,7 +6,7 @@
   color: #f6f6f2;
   background: radial-gradient(
       circle at 70% 5%,
-      rgba(244, 216, 74, 0.1),
+      rgba(var(--telloria-accent-rgb), 0.1),
       transparent 30%
     ),
     #080906;
@@ -38,7 +38,7 @@
   }
 
   span {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.14em;
@@ -84,14 +84,14 @@
 
   &:hover {
     transform: translateY(-3px);
-    border-color: rgba(244, 216, 74, 0.38);
+    border-color: rgba(var(--telloria-accent-rgb), 0.38);
   }
 
   .number {
     position: absolute;
     top: 12px;
     right: 18px;
-    color: rgba(244, 216, 74, 0.16);
+    color: rgba(var(--telloria-accent-rgb), 0.16);
     font-size: 72px;
     font-weight: 950;
     letter-spacing: -0.08em;
@@ -104,13 +104,13 @@
     display: grid;
     place-items: center;
     border-radius: 15px;
-    color: #f4d84a;
-    background: rgba(244, 216, 74, 0.09);
+    color: var(--telloria-accent);
+    background: rgba(var(--telloria-accent-rgb), 0.09);
     font-size: 25px;
   }
 
   small {
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 9px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -132,7 +132,7 @@
   strong {
     margin-top: auto;
     padding-top: 22px;
-    color: #f4d84a;
+    color: var(--telloria-accent);
     font-size: 12px;
   }
 }
@@ -144,9 +144,9 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  border: 1px solid rgba(244, 216, 74, 0.24);
+  border: 1px solid rgba(var(--telloria-accent-rgb), 0.24);
   border-radius: 14px;
-  background: rgba(244, 216, 74, 0.06);
+  background: rgba(var(--telloria-accent-rgb), 0.06);
 
   > span {
     width: 32px;
@@ -155,7 +155,7 @@
     place-items: center;
     border-radius: 50%;
     color: #16150b;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 900;
   }
 
@@ -174,7 +174,7 @@
     padding: 0 14px;
     border: 0;
     border-radius: 999px;
-    background: #f4d84a;
+    background: var(--telloria-accent);
     font-weight: 800;
     cursor: pointer;
   }

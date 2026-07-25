@@ -2,6 +2,8 @@
 
 本日志是 Telloria Web 后续跟进 Cuddler 用户侧变化的单一记录。同步的是用户可观察契约，不复制 Cuddler 私有 API、账号、数据库、计费或部署实现。
 
+Telloria 品牌色板固定为黑色背景、白色文字与 `#1cb495` 绿色强调色。上游色彩变化不属于自动同步范围。
+
 ## 2026-07-26：全量对齐基线
 
 ### 上游范围
@@ -64,6 +66,6 @@
 1. 在 Cuddler 仓库执行 `git pull --ff-only`，记录新 HEAD；
 2. 查看上次基线到新 HEAD 的 `apps/web` 和用户契约相关 diff；
 3. 排除 API、管理后台、原生端和运营数据；
-4. 将可观察变化映射到 Telloria route/view-model/component；
+4. 排除 Cuddler 品牌色板变化，将可观察结构和交互映射到 Telloria route/view-model/component；
 5. 验证 1440×900、390×844、键盘导航、类型、单测、生产构建和 bundle 预算；
 6. 更新本日志中的新基线、差异与有意排除项。

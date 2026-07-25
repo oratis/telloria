@@ -29,6 +29,8 @@
 
 所有已检查路由的 `documentElement.scrollWidth` 均等于基准视口宽度。Chat 关闭设置抽屉时为 390px；打开抽屉后仍为 390px。移动 Chat 不渲染全局底栏，composer 底部与 visual viewport 对齐。
 
+品牌色板验收：Explore、Scene、Membership 和移动底部导航均使用 Telloria 原站 `#1cb495` 绿色强调色；未发现旧黄色强调色残留。内容图片可保留自身色彩。
+
 ## 可访问性
 
 - 全局 Skip to main content；

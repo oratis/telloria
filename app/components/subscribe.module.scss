@@ -4,10 +4,14 @@
   display: flex;
   background: radial-gradient(
       circle at 90% 0%,
-      rgba(118, 157, 255, 0.22),
+      rgba(var(--telloria-accent-rgb), 0.18),
       transparent 38%
     ),
-    radial-gradient(circle at 8% 18%, rgba(255, 188, 98, 0.22), transparent 42%),
+    radial-gradient(
+      circle at 8% 18%,
+      rgba(var(--telloria-accent-rgb), 0.12),
+      transparent 42%
+    ),
     #05070d;
   color: #f3f7ff;
   font-family: "Avenir Next", "Poppins", sans-serif;
@@ -100,8 +104,8 @@
 }
 
 .billing-option.active {
-  background: linear-gradient(110deg, #fff5c6, #ffc98d);
-  color: #17130a;
+  background: var(--telloria-accent);
+  color: #fff;
 }
 
 .plans-grid {
@@ -128,14 +132,14 @@
 }
 
 .plan.featured {
-  border-color: rgba(252, 214, 137, 0.6);
+  border-color: rgba(var(--telloria-accent-rgb), 0.6);
   background: linear-gradient(
       160deg,
-      rgba(252, 218, 138, 0.18),
-      rgba(122, 164, 255, 0.12)
+      rgba(var(--telloria-accent-rgb), 0.18),
+      rgba(var(--telloria-accent-rgb), 0.06)
     ),
     #0b121f;
-  box-shadow: 0 14px 36px rgba(250, 198, 87, 0.12);
+  box-shadow: 0 14px 36px rgba(var(--telloria-accent-rgb), 0.12);
 }
 
 .plan-head {
@@ -209,7 +213,7 @@
     position: absolute;
     left: 10px;
     top: 10px;
-    color: #ffe7a2;
+    color: var(--telloria-accent);
     font-weight: 800;
     line-height: 1;
   }
