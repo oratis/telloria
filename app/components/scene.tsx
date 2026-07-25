@@ -9,6 +9,8 @@ import styles from "./scene.module.scss";
 
 type BottomTab = "home" | "scene" | "create" | "chats" | "profile";
 type SceneKind = "video" | "image";
+type FeedTab = "foryou" | "following" | "recent";
+type SceneCategory = "all" | "drama" | "manga" | "video" | "scene";
 
 type SceneItem = {
   id: string;
@@ -17,19 +19,32 @@ type SceneItem = {
   tag: string;
   likes: number;
   kind: SceneKind;
+  category: Exclude<SceneCategory, "all">;
   mediaUrl: string;
   posterUrl: string;
 };
 
 const BOTTOM_TABS: { key: BottomTab; label: string; icon: string }[] = [
-  { key: "home", label: "Home", icon: "⌂" },
+  { key: "home", label: "Explore", icon: "⌂" },
   { key: "scene", label: "Scene", icon: "◈" },
   { key: "create", label: "Create", icon: "+" },
+  { key: "chats", label: "Inbox", icon: "◌" },
   { key: "profile", label: "Profile", icon: "◯" },
-  { key: "chats", label: "Chats", icon: "◌" },
 ];
 
 const TAGS = ["For You", "Romance", "Fantasy", "School", "Action", "Drama"];
+const FEED_TABS: { key: FeedTab; label: string }[] = [
+  { key: "foryou", label: "For You" },
+  { key: "following", label: "Following" },
+  { key: "recent", label: "Recent" },
+];
+const CATEGORIES: { key: SceneCategory; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "drama", label: "Drama" },
+  { key: "manga", label: "Manga" },
+  { key: "video", label: "Video" },
+  { key: "scene", label: "Scene" },
+];
 
 const TITLES = [
   "Moonlit Platform",
@@ -91,6 +106,7 @@ function buildSceneItems(start: number, count: number): SceneItem[] {
       tag: TAGS[seed % TAGS.length],
       likes: 3200 + ((seed * 19_373) % 580_000),
       kind: isImage ? "image" : "video",
+      category: (["scene", "drama", "manga", "video"] as const)[seed % 4],
       mediaUrl,
       posterUrl,
     };
@@ -105,6 +121,8 @@ export function ScenePage() {
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   const [activeTab, setActiveTab] = useState<BottomTab>("scene");
+  const [feedTab, setFeedTab] = useState<FeedTab>("foryou");
+  const [category, setCategory] = useState<SceneCategory>("all");
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<SceneItem[]>(() => buildSceneItems(0, 48));
   const [visibleCount, setVisibleCount] = useState(24);
@@ -114,14 +132,28 @@ export function ScenePage() {
 
   const filteredItems = useMemo(() => {
     const keyword = query.trim().toLowerCase();
-    return items.filter((item) => {
+    const scoped =
+      feedTab === "following"
+        ? items.filter((item) =>
+            ["@telloria_edit", "@lace.story", "@aiko.frames"].includes(
+              item.creator,
+            ),
+          )
+        : feedTab === "recent"
+        ? [...items].reverse()
+        : items;
+    return scoped.filter((item) => {
+      if (category !== "all" && item.category !== category) return false;
       if (!keyword) return true;
-      return `${item.title} ${item.creator} ${item.tag}`.toLowerCase().includes(keyword);
+      return `${item.title} ${item.creator} ${item.tag} ${item.category}`
+        .toLowerCase()
+        .includes(keyword);
     });
-  }, [items, query]);
+  }, [category, feedTab, items, query]);
 
   const visibleItems = filteredItems.slice(0, visibleCount);
-  const overlayItem = overlayIndex === null ? null : filteredItems[overlayIndex] ?? null;
+  const overlayItem =
+    overlayIndex === null ? null : filteredItems[overlayIndex] ?? null;
 
   const appendItems = useCallback(() => {
     setItems((prev) => [...prev, ...buildSceneItems(prev.length, 24)]);
@@ -243,7 +275,9 @@ export function ScenePage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [overlayIndex, switchOverlayItem]);
 
-  const sidePanel = <TelloriaSidebar onNavigate={() => setMobileDrawerOpen(false)} />;
+  const sidePanel = (
+    <TelloriaSidebar onNavigate={() => setMobileDrawerOpen(false)} />
+  );
 
   return (
     <div className={styles["scene-page"]}>
@@ -274,12 +308,17 @@ export function ScenePage() {
               <div className={styles["scene-head-copy"]}>
                 <h1>Telloria Scene</h1>
                 <p>
-                  Scroll the stream, then open any card for an immersive full overlay experience.
+                  Scroll the stream, then open any card for an immersive full
+                  overlay experience.
                 </p>
               </div>
               <div className={styles["scene-head-actions"]}>
                 <button onClick={onRefresh}>Refresh Feed</button>
-                <button onClick={() => showToast("Trending panel is coming soon.")}>Trending</button>
+                <button
+                  onClick={() => showToast("Trending panel is coming soon.")}
+                >
+                  Trending
+                </button>
               </div>
             </div>
           )}
@@ -293,35 +332,104 @@ export function ScenePage() {
             <button onClick={onRefresh}>Refresh</button>
           </div>
 
-          <div className={clsx(styles.feed, { [styles["mobile-feed"]]: isMobile })}>
-            {visibleItems.map((item) => (
-              <article key={item.id} className={styles.card} onClick={() => openOverlay(item.id)}>
-                <div className={styles.media}>
-                  {item.kind === "video" ? (
-                    <video
-                      src={item.mediaUrl}
-                      poster={item.posterUrl}
-                      muted
-                      autoPlay
-                      loop
-                      playsInline
-                      preload="metadata"
-                    />
-                  ) : (
-                    <img src={item.mediaUrl} alt={item.title} loading="lazy" />
-                  )}
-                  <span className={styles.badge}>{item.kind === "video" ? "Video" : "Image"}</span>
-                </div>
-                <div className={styles["card-meta"]}>
-                  <h3>{item.title}</h3>
-                  <p>{item.creator}</p>
-                  <small>
-                    #{item.tag} · {compactCount(item.likes)} likes
-                  </small>
-                </div>
-              </article>
-            ))}
+          <div className={styles["feed-controls"]}>
+            <div
+              className={styles["feed-tabs"]}
+              role="tablist"
+              aria-label="Scene feed"
+            >
+              {FEED_TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  role="tab"
+                  aria-selected={feedTab === tab.key}
+                  className={clsx({ [styles.active]: feedTab === tab.key })}
+                  onClick={() => {
+                    setFeedTab(tab.key);
+                    setVisibleCount(24);
+                  }}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            {feedTab === "foryou" && (
+              <div className={styles.categories} aria-label="Scene category">
+                {CATEGORIES.map((item) => (
+                  <button
+                    key={item.key}
+                    aria-pressed={category === item.key}
+                    className={clsx({ [styles.active]: category === item.key })}
+                    onClick={() => {
+                      setCategory(item.key);
+                      setVisibleCount(24);
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
+
+          {visibleItems.length === 0 ? (
+            <section className={styles["empty-feed"]}>
+              <span>◇</span>
+              <h2>No scenes found</h2>
+              <p>Try another category or clear your search.</p>
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setCategory("all");
+                  setFeedTab("foryou");
+                }}
+              >
+                Reset filters
+              </button>
+            </section>
+          ) : (
+            <div
+              className={clsx(styles.feed, {
+                [styles["mobile-feed"]]: isMobile,
+              })}
+            >
+              {visibleItems.map((item) => (
+                <article
+                  key={item.id}
+                  className={styles.card}
+                  onClick={() => openOverlay(item.id)}
+                >
+                  <div className={styles.media}>
+                    {item.kind === "video" ? (
+                      <video
+                        src={item.mediaUrl}
+                        poster={item.posterUrl}
+                        muted
+                        autoPlay
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <img
+                        src={item.mediaUrl}
+                        alt={item.title}
+                        loading="lazy"
+                      />
+                    )}
+                    <span className={styles.badge}>{item.category}</span>
+                  </div>
+                  <div className={styles["card-meta"]}>
+                    <h3>{item.title}</h3>
+                    <p>{item.creator}</p>
+                    <small>
+                      #{item.tag} · {compactCount(item.likes)} likes
+                    </small>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
 
           <div ref={sentinelRef} className={styles.sentinel}>
             Loading more scenes...
@@ -336,15 +444,27 @@ export function ScenePage() {
         onClick={() => setOverlayIndex(null)}
       >
         {overlayItem && (
-          <div className={styles["overlay-shell"]} onClick={(event) => event.stopPropagation()}>
-            <button className={styles["overlay-close"]} onClick={() => setOverlayIndex(null)}>
+          <div
+            className={styles["overlay-shell"]}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              className={styles["overlay-close"]}
+              onClick={() => setOverlayIndex(null)}
+            >
               ✕
             </button>
 
-            <button className={styles["switch-up"]} onClick={() => switchOverlayItem(-1)}>
+            <button
+              className={styles["switch-up"]}
+              onClick={() => switchOverlayItem(-1)}
+            >
               ↑
             </button>
-            <button className={styles["switch-down"]} onClick={() => switchOverlayItem(1)}>
+            <button
+              className={styles["switch-down"]}
+              onClick={() => switchOverlayItem(1)}
+            >
               ↓
             </button>
 
@@ -371,10 +491,26 @@ export function ScenePage() {
               <small>
                 #{overlayItem.tag} · {compactCount(overlayItem.likes)} likes
               </small>
+              <div className={styles["overlay-actions"]}>
+                <button onClick={() => navigate(`${Path.SceneChat}/miko`)}>
+                  Start story
+                </button>
+                <button
+                  onClick={() => {
+                    showToast(`Remixing “${overlayItem.title}”`);
+                    navigate(Path.NewChat);
+                  }}
+                >
+                  Remix
+                </button>
+              </div>
             </div>
 
             {overlayItem.kind === "video" && (
-              <button className={styles["mute-toggle"]} onClick={() => setIsMuted((prev) => !prev)}>
+              <button
+                className={styles["mute-toggle"]}
+                onClick={() => setIsMuted((prev) => !prev)}
+              >
                 {isMuted ? "Unmute" : "Mute"}
               </button>
             )}
@@ -408,7 +544,10 @@ export function ScenePage() {
             })}
             onClick={() => setMobileDrawerOpen(false)}
           >
-            <div className={styles["mobile-drawer"]} onClick={(event) => event.stopPropagation()}>
+            <div
+              className={styles["mobile-drawer"]}
+              onClick={(event) => event.stopPropagation()}
+            >
               {sidePanel}
             </div>
           </div>

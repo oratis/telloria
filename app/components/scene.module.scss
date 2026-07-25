@@ -2,9 +2,16 @@
   height: 100%;
   width: 100%;
   display: flex;
-  background:
-    radial-gradient(circle at 78% 0%, rgba(89, 128, 255, 0.16), transparent 34%),
-    radial-gradient(circle at 12% 20%, rgba(255, 184, 100, 0.1), transparent 40%),
+  background: radial-gradient(
+      circle at 78% 0%,
+      rgba(89, 128, 255, 0.16),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 12% 20%,
+      rgba(255, 184, 100, 0.1),
+      transparent 40%
+    ),
     #05070d;
   color: #f4f7ff;
   position: relative;
@@ -47,7 +54,12 @@
 .divider {
   height: 1px;
   margin: 14px 8px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
 }
 
 .action-group {
@@ -221,8 +233,11 @@
   margin-bottom: 12px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background:
-    radial-gradient(circle at 85% 0%, rgba(135, 159, 255, 0.24), transparent 42%),
+  background: radial-gradient(
+      circle at 85% 0%,
+      rgba(135, 159, 255, 0.24),
+      transparent 42%
+    ),
     linear-gradient(120deg, rgba(13, 18, 30, 0.94), rgba(10, 14, 23, 0.86));
   padding: 18px 18px 16px;
   display: flex;
@@ -293,6 +308,77 @@
     color: #141823;
     font-size: 14px;
     font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.feed-controls {
+  margin-bottom: 14px;
+  display: grid;
+  gap: 9px;
+}
+
+.feed-tabs,
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  button {
+    height: 34px;
+    padding: 0 13px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: rgba(239, 244, 255, 0.68);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button.active {
+    color: #17160c;
+    border-color: #f4d84a;
+    background: #f4d84a;
+  }
+}
+
+.categories button {
+  height: 30px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.empty-feed {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  text-align: center;
+
+  span {
+    color: #f4d84a;
+    font-size: 42px;
+  }
+
+  h2 {
+    margin: 8px 0 0;
+  }
+
+  p {
+    margin: 5px 0 16px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  button {
+    height: 38px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 999px;
+    background: #f4d84a;
+    font-weight: 800;
     cursor: pointer;
   }
 }
@@ -399,6 +485,28 @@
   position: relative;
   background: #050912;
   border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.overlay-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+
+  button {
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    color: #14130b;
+    background: #f4d84a;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  button:last-child {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
 }
 
 .overlay-close,
@@ -547,7 +655,11 @@
   }
 
   .tale-entry {
-    background: linear-gradient(110deg, rgba(246, 223, 138, 0.34), rgba(174, 203, 255, 0.28));
+    background: linear-gradient(
+      110deg,
+      rgba(246, 223, 138, 0.34),
+      rgba(174, 203, 255, 0.28)
+    );
     border-color: rgba(255, 255, 255, 0.26);
   }
 
