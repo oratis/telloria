@@ -516,6 +516,44 @@
   }
 }
 
+.policy {
+  max-width: 820px;
+
+  > section {
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  > section h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+
+  > section p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  > footer {
+    padding-top: 24px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  > footer button {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    color: #f4d84a;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
 .modalBackdrop {
   position: fixed;
   inset: 0;

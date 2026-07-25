@@ -1,9 +1,9 @@
 # Telloria Web 对齐 Cuddler 推进方案
 
-> 状态：执行中
+> 状态：阶段实现完成，等待堆叠 PR 合并
 > 调研日期：2026-07-26
 > Telloria 基线：`3f18c06f`（`origin/main`，0 ahead / 0 behind）
-> Cuddler 代码基线：`c2d9f1c6`（`origin/main`）
+> Cuddler 代码基线：`ea72092b`（`origin/main`）
 > Cuddler 线上视觉基线：`web-v0.4.49` / `bf7cd613`
 
 ## 1. 目标与边界
@@ -36,23 +36,24 @@
 
 ### 2.2 架构差异
 
-| 维度 | Telloria 当前 | Cuddler 最新 |
-|---|---|---|
-| 框架 | Next.js 14 + React Router + NextChat store | Next.js App Router + React Query |
-| 数据 | 本地种子 + NextChat 模型/API | 独立 API 服务 + PostgreSQL |
-| 桌面导航 | Explore / Scene / Profile / Setting | Explore / Games / Scene / Gacha / Activity / Profile |
-| 移动导航 | Home / Scene / Create / Profile / Chats | Explore / Scene / Create / Inbox / Profile |
-| Explore | 单一瀑布网格、旧 Banner、单标签字段 | For You / Trending / New、标签、Game Rooms、分区/无限流 |
-| 卡片 | 图片 + 名称 + 描述 + 单一浏览量 | 3:4 封面、作者/标签/描述、聊天数/点赞数、负反馈 |
-| 路由体量 | 16 个枚举路由，6 个 Telloria 定制页面 | 约 100 个页面（含约 33 个管理页） |
-| 响应式 | 独立移动头部和底栏 | 移动专用 Explore、统一底栏、全屏路由隐藏规则 |
-| 无障碍 | 主要依赖视觉按钮 | Skip link、语义 heading、aria-current、命名按钮 |
+| 维度     | Telloria 当前                              | Cuddler 最新                                            |
+| -------- | ------------------------------------------ | ------------------------------------------------------- |
+| 框架     | Next.js 14 + React Router + NextChat store | Next.js App Router + React Query                        |
+| 数据     | 本地种子 + NextChat 模型/API               | 独立 API 服务 + PostgreSQL                              |
+| 桌面导航 | Explore / Scene / Profile / Setting        | Explore / Games / Scene / Gacha / Activity / Profile    |
+| 移动导航 | Home / Scene / Create / Profile / Chats    | Explore / Scene / Create / Inbox / Profile              |
+| Explore  | 单一瀑布网格、旧 Banner、单标签字段        | For You / Trending / New、标签、Game Rooms、分区/无限流 |
+| 卡片     | 图片 + 名称 + 描述 + 单一浏览量            | 3:4 封面、作者/标签/描述、聊天数/点赞数、负反馈         |
+| 路由体量 | 16 个枚举路由，6 个 Telloria 定制页面      | 约 100 个页面（含约 33 个管理页）                       |
+| 响应式   | 独立移动头部和底栏                         | 移动专用 Explore、统一底栏、全屏路由隐藏规则            |
+| 无障碍   | 主要依赖视觉按钮                           | Skip link、语义 heading、aria-current、命名按钮         |
 
 Telloria 已经复刻了较早一代 Cuddler 的轮廓，但两者不是同一源码分支。现状不能通过合并几个近期 commit 达成同步。
 
 ### 2.3 Cuddler 最新 main 相对线上版本的新增进展
 
 - Lorebook 编辑页增加 entry title 与 9 类 entry type；
+- Lorebook 增加读者可见 badge / viewer，并保留 private / hint / full 可见性；
 - 聊天/私信/房间输入区固定到可视视口底部，适配移动软键盘；
 - Explore 的 Challenge / Game Rooms Banner 修复窄屏换行；
 - 布局与 Sidebar 增加与上述移动视口修复配套的 viewport 约束。
@@ -166,26 +167,26 @@ Telloria 已经复刻了较早一代 Cuddler 的轮廓，但两者不是同一�
 
 ## 5. 决策记录
 
-| 决策 | 推荐 |
-|---|---|
-| 同步方式 | 契约移植，不复制 Cuddler 私有后端 |
-| 品牌 | 保留 Telloria；结构和交互对齐 Cuddler |
-| 首个范围 | Shell + Explore + 路由兼容 |
-| 页面入口 | 新增 `/explore`，`/` 保持兼容并呈现同一页面 |
-| 移动导航文案 | Explore / Scene / Create / Inbox / Profile |
-| 桌面标签 | All / Anime / Fantasy / Romance / Sci-Fi / Horror / Adventure / Comedy / Drama / Mystery / Action / Historical |
-| 数据策略 | Telloria view model；本地数据提供 author/tags/chatCount/likeCount |
-| PR 策略 | 按上述 5 个可独立验收阶段拆分，默认 Draft PR |
-| Tauri | 本轮排除，不提交 `src-tauri` |
-| Cuddler 管理后台 | 不纳入用户侧 1:1；另行立项才迁移 |
+| 决策             | 推荐                                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| 同步方式         | 契约移植，不复制 Cuddler 私有后端                                                                              |
+| 品牌             | 保留 Telloria；结构和交互对齐 Cuddler                                                                          |
+| 首个范围         | Shell + Explore + 路由兼容                                                                                     |
+| 页面入口         | 新增 `/explore`，`/` 保持兼容并呈现同一页面                                                                    |
+| 移动导航文案     | Explore / Scene / Create / Inbox / Profile                                                                     |
+| 桌面标签         | All / Anime / Fantasy / Romance / Sci-Fi / Horror / Adventure / Comedy / Drama / Mystery / Action / Historical |
+| 数据策略         | Telloria view model；本地数据提供 author/tags/chatCount/likeCount                                              |
+| PR 策略          | 按上述 5 个可独立验收阶段拆分，默认 Draft PR                                                                   |
+| Tauri            | 本轮排除，不提交 `src-tauri`                                                                                   |
+| Cuddler 管理后台 | 不纳入用户侧 1:1；另行立项才迁移                                                                               |
 
 ## 6. 最终验收清单
 
-- [ ] 所有 Cuddler 用户侧一级入口在 Telloria 有等价可用入口；
-- [ ] 1440×900 与 390×844 两个基准视口无横向溢出；
-- [ ] Explore 卡片、网格、标签、搜索、加载和空态一致；
-- [ ] 移动底栏在 Chat/Room 等全屏页面按契约隐藏；
-- [ ] 键盘可完成一级导航、筛选、搜索和打开卡片；
-- [ ] 生产构建、类型检查、单测通过；
-- [ ] 每个 PR 都附基线 commit、视觉截图和差异说明；
-- [ ] Telloria 不依赖 Cuddler 生产 API、cookie、数据库或密钥。
+- [x] 所有 Cuddler 用户侧一级入口在 Telloria 有等价可用入口；
+- [x] 1440×900 与 390×844 两个基准视口无横向溢出；
+- [x] Explore 卡片、网格、标签、搜索、加载和空态一致；
+- [x] 移动底栏在 Chat/Room 等全屏页面按契约隐藏；
+- [x] 键盘可完成一级导航、筛选、搜索和打开卡片；
+- [x] 生产构建、类型检查、单测通过；
+- [x] 每个 PR 都附基线、浏览器验收结果和差异说明；
+- [x] Telloria 不依赖 Cuddler 生产 API、cookie、数据库或密钥。

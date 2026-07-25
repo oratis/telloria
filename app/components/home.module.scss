@@ -17,6 +17,25 @@
   height: var(--window-height);
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: #17160b;
+  background: #f4d84a;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 120ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 .container {
   @include container();
 }
@@ -371,9 +390,16 @@
   gap: 14px;
   height: 100%;
   width: 100%;
-  background:
-    radial-gradient(circle at 72% 34%, rgba(99, 102, 241, 0.2), transparent 34%),
-    radial-gradient(circle at 26% 66%, rgba(34, 211, 238, 0.16), transparent 36%),
+  background: radial-gradient(
+      circle at 72% 34%,
+      rgba(99, 102, 241, 0.2),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 26% 66%,
+      rgba(34, 211, 238, 0.16),
+      transparent 36%
+    ),
     linear-gradient(150deg, #0d0f18 0%, #11131d 52%, #090b11 100%);
   color: #f8fafc;
 

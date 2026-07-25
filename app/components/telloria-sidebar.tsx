@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import { Path } from "../constant";
 import { listHistoryCharacters } from "../data/scene-chat";
-import { showToast } from "./ui-lib";
 import styles from "./explore.module.scss";
 
 export type TelloriaMenuItem =
@@ -237,6 +236,7 @@ export function TelloriaSidebar(props: {
         {MENU_ITEMS.map(({ key, label, icon }) => (
           <button
             key={key}
+            aria-current={activeMenu === key ? "page" : undefined}
             className={clsx(styles["menu-item"], {
               [styles.active]: activeMenu === key,
             })}
@@ -287,11 +287,7 @@ export function TelloriaSidebar(props: {
           <a href="https://discord.com" target="_blank" rel="noreferrer">
             Discord
           </a>
-          <button
-            onClick={() => showToast("App download page is coming soon.")}
-          >
-            App
-          </button>
+          <button onClick={() => go(Path.Download)}>App</button>
         </div>
       </div>
     </aside>

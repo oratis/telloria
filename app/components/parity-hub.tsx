@@ -197,7 +197,21 @@ const PUBLIC_HUBS: Record<
         title: "Safety & privacy",
         description: "Understand local data, sharing, and content controls.",
         meta: "4 min read",
-        target: Path.Settings,
+        target: Path.Privacy,
+      },
+      {
+        title: "Support",
+        description:
+          "Troubleshoot the web experience and find the right help channel.",
+        meta: "Help center",
+        target: Path.Support,
+      },
+      {
+        title: "Download",
+        description:
+          "Install Telloria as a web app or add it to your device home screen.",
+        meta: "Web app",
+        target: Path.Download,
       },
     ],
   },
@@ -223,6 +237,120 @@ const PUBLIC_HUBS: Record<
         description: "A clearer membership and local credits preview.",
         meta: "2026-07-24",
         target: Path.Subscribe,
+      },
+    ],
+  },
+  [Path.Download]: {
+    eyebrow: "TELLORIA EVERYWHERE",
+    title: "Get the web app",
+    description:
+      "Install Telloria from your browser for a focused, app-like experience.",
+    cards: [
+      {
+        title: "Install on desktop",
+        description:
+          "Use your browser's Install App action to open Telloria in its own window.",
+        meta: "Chrome · Edge",
+        target: Path.Explore,
+      },
+      {
+        title: "Add to Home Screen",
+        description:
+          "Open the Share menu in Safari or Chrome and add Telloria to your home screen.",
+        meta: "iOS · Android",
+        target: Path.Explore,
+      },
+      {
+        title: "Use in browser",
+        description:
+          "Nothing to install—your stories and preferences remain available locally.",
+        meta: "Recommended",
+        target: Path.Explore,
+      },
+    ],
+  },
+  [Path.Support]: {
+    eyebrow: "HELP CENTER",
+    title: "How can we help?",
+    description: "Quick paths for common Telloria Web questions.",
+    cards: [
+      {
+        title: "Chat and model setup",
+        description:
+          "Configure providers, models, access keys, and advanced generation behavior.",
+        meta: "Configuration",
+        target: Path.AdvancedSettings,
+      },
+      {
+        title: "Account and membership",
+        description:
+          "Review local profile settings, plan capabilities, and preview credits.",
+        meta: "Account",
+        target: Path.Membership,
+      },
+      {
+        title: "Safety and privacy",
+        description:
+          "Understand what stays local and which actions contact model providers.",
+        meta: "Privacy",
+        target: Path.Privacy,
+      },
+    ],
+  },
+};
+
+const POLICY_CONTENT: Record<
+  string,
+  {
+    eyebrow: string;
+    title: string;
+    updated: string;
+    sections: { title: string; body: string }[];
+  }
+> = {
+  [Path.Privacy]: {
+    eyebrow: "LEGAL",
+    title: "Privacy",
+    updated: "Last updated July 26, 2026",
+    sections: [
+      {
+        title: "Local-first data",
+        body: "Telloria Web stores chats, lorebooks, preferences, preview credits, and simulated social state in your browser unless you explicitly configure a synchronization provider.",
+      },
+      {
+        title: "Model providers",
+        body: "When you send a model request, the message and required conversation context are transmitted to the provider you selected. Telloria does not route requests through Cuddler services.",
+      },
+      {
+        title: "No Cuddler account coupling",
+        body: "Telloria does not use Cuddler production cookies, accounts, payment systems, databases, or private APIs. The products share observable Web interaction patterns only.",
+      },
+      {
+        title: "Your controls",
+        body: "You can export or clear browser data from advanced settings. Browser storage, provider retention, and synchronization services remain subject to their own controls and policies.",
+      },
+    ],
+  },
+  [Path.Terms]: {
+    eyebrow: "LEGAL",
+    title: "Terms",
+    updated: "Last updated July 26, 2026",
+    sections: [
+      {
+        title: "Fictional experience",
+        body: "Telloria characters are AI-generated fictional experiences, not real people or professional advisors. Outputs may be inaccurate or unexpected.",
+      },
+      {
+        title: "Acceptable use",
+        body: "Do not use Telloria to violate law, impersonate people deceptively, exploit minors, infringe rights, or distribute harmful or unauthorized material.",
+      },
+      {
+        title: "Your content",
+        body: "You remain responsible for prompts, imported character cards, world lore, and shared creations. Only publish material you have the right to use.",
+      },
+      {
+        title: "Preview states",
+        body: "Local memberships, credit purchases, follows, notifications, and messages in this parity build are product previews unless an action clearly identifies a connected service.",
       },
     ],
   },
@@ -592,6 +720,32 @@ function PublicHubPage() {
     () => PUBLIC_HUBS[location.pathname] ?? PUBLIC_HUBS[Path.Resources],
     [location.pathname],
   );
+  const policy = POLICY_CONTENT[location.pathname];
+
+  if (policy) {
+    return (
+      <PageShell>
+        <article className={styles.policy}>
+          <header className={styles.header}>
+            <span>{policy.eyebrow}</span>
+            <h1>{policy.title}</h1>
+            <p>{policy.updated}</p>
+          </header>
+          {policy.sections.map((section) => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
+          <footer>
+            <button onClick={() => navigate(Path.Terms)}>Terms</button>
+            <button onClick={() => navigate(Path.Privacy)}>Privacy</button>
+            <button onClick={() => navigate(Path.Support)}>Support</button>
+          </footer>
+        </article>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>

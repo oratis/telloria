@@ -9,25 +9,29 @@ Telloria 是一个本地优先的 AI 互动故事网页应用，把角色探索�
 - 与 Cuddler 对齐的桌面端和移动端 Explore
 - 角色与 Scene 内容发现
 - 支持多种故事模式的 Scene Chat
-- Profile、登录和 Tale+ 会员页面
-- Game Rooms、Gacha、Activity、Resources、Changelog 入口
+- Character、Create、Chat 与 9 类 Lorebook 完整流程
+- Profile、Inbox、Tale+ Membership、Credits 与网页设置
+- Game Rooms、Gacha、Activity 与公共/法律页面
 - OpenAI-compatible、Anthropic、Google 等模型提供方
 - 对话和偏好默认保存在本机浏览器
 - 支持 PWA、Docker 和 Vercel 部署
 
 完整调研、正反方辩论和分阶段推进方案见
 [`docs/telloria-web-cuddler-parity-plan.md`](./docs/telloria-web-cuddler-parity-plan.md)。
+后续上游同步记录见
+[`docs/cuddler-web-sync-log.md`](./docs/cuddler-web-sync-log.md)，验收证据见
+[`docs/web-parity-qa.md`](./docs/web-parity-qa.md)。
 
 ## 本地开发
 
 要求：
 
 - Node.js 18+
-- Yarn 1.x
+- Corepack 与 Yarn 1.x
 
 ```bash
-yarn install
-yarn dev
+corepack yarn install
+npm run dev
 ```
 
 打开 [http://localhost:3000/explore](http://localhost:3000/explore)。
@@ -35,8 +39,9 @@ yarn dev
 ## 验证
 
 ```bash
-yarn test:ci
-yarn build
+npm run test:ci
+npm run build
+npm run check:web-budget
 ```
 
 ## 部署

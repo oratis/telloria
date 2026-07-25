@@ -9,25 +9,29 @@ Telloria is a local-first AI interactive storytelling web app. It combines chara
 - Cuddler-aligned Explore experience for desktop and mobile
 - Character and scene discovery
 - Scene conversations with multiple story modes
-- Profile, authentication and Tale+ membership views
-- Game Rooms, Gacha, Activity, Resources and Changelog entry points
+- Character, Create, Chat and nine-type Lorebook workflow
+- Profile, Inbox, Tale+ membership, Credits and Web settings
+- Game Rooms, Gacha, Activity and public/legal pages
 - OpenAI-compatible, Anthropic, Google and other model providers
 - Local browser storage for conversations and preferences
 - PWA, Docker and Vercel deployment support
 
 The active Cuddler parity plan and architecture decision record is in
 [`docs/telloria-web-cuddler-parity-plan.md`](./docs/telloria-web-cuddler-parity-plan.md).
+Ongoing upstream changes are recorded in
+[`docs/cuddler-web-sync-log.md`](./docs/cuddler-web-sync-log.md), with QA evidence in
+[`docs/web-parity-qa.md`](./docs/web-parity-qa.md).
 
 ## Local development
 
 Requirements:
 
 - Node.js 18+
-- Yarn 1.x
+- Corepack with Yarn 1.x
 
 ```bash
-yarn install
-yarn dev
+corepack yarn install
+npm run dev
 ```
 
 Open [http://localhost:3000/explore](http://localhost:3000/explore).
@@ -35,8 +39,9 @@ Open [http://localhost:3000/explore](http://localhost:3000/explore).
 ## Validation
 
 ```bash
-yarn test:ci
-yarn build
+npm run test:ci
+npm run build
+npm run check:web-budget
 ```
 
 ## Deployment

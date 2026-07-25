@@ -24,6 +24,12 @@ describe("Telloria Web parity contracts", () => {
       Path.Membership,
       Path.Credits,
       Path.Settings,
+      Path.Resources,
+      Path.Changelog,
+      Path.Download,
+      Path.Support,
+      Path.Privacy,
+      Path.Terms,
     ]).toEqual([
       "/explore",
       "/games",
@@ -36,6 +42,12 @@ describe("Telloria Web parity contracts", () => {
       "/membership",
       "/credits",
       "/settings",
+      "/resources",
+      "/changelog",
+      "/download",
+      "/support",
+      "/privacy",
+      "/terms",
     ]);
   });
 

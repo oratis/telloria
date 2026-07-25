@@ -236,6 +236,10 @@ function Screen() {
     Path.Feed,
     Path.Resources,
     Path.Changelog,
+    Path.Download,
+    Path.Support,
+    Path.Privacy,
+    Path.Terms,
   ].includes(location.pathname as Path);
   const isAuth = location.pathname === Path.Auth;
   const isSd = location.pathname === Path.Sd;
@@ -309,6 +313,8 @@ function Screen() {
 
   return (
     <div
+      id="telloria-main"
+      tabIndex={-1}
       className={clsx(styles.container, {
         [styles["tight-container"]]: shouldTightBorder,
         [styles["immersive-container"]]: isImmersive,
@@ -364,6 +370,9 @@ export function Home() {
 
   return (
     <ErrorBoundary>
+      <a className={styles["skip-link"]} href="#telloria-main">
+        Skip to main content
+      </a>
       <Router>
         <Screen />
       </Router>
