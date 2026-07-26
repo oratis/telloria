@@ -5,8 +5,8 @@
 - 日期：2026-07-26
 - 桌面视口：1440×900
 - 移动视口：390×844
-- Cuddler 代码基线：`ea72092b`
-- Telloria 验收分支：`codex/web-parity-quality`
+- Cuddler 代码基线：`c79c1f50`（`web-v0.4.50`）
+- Telloria 验收分支：`codex/web-parity-v050-closeout`
 
 ## 浏览器验收
 
@@ -19,8 +19,8 @@
 | Activity             | 通过 | 通过 | All / Following / Mentions、read state            |
 | Character            | 通过 | 通过 | Follow、creator、Start Chat、Lorebook             |
 | Create               | 通过 | 通过 | character、scene、import、blank chat              |
-| Chat                 | 通过 | 通过 | message、smart、image、voice、visual viewport     |
-| Lorebook             | 通过 | 通过 | viewer、visibility、CRUD、9 entry types           |
+| Chat                 | 通过 | 通过 | message、smart、image、voice、visual viewport、Lore fix |
+| Lorebook             | 通过 | 通过 | viewer、visibility、CRUD、9 types、Shared Worlds、AI draft |
 | Profile              | 通过 | 通过 | tabs、asset handoff、edit dialog                  |
 | Inbox                | 通过 | 通过 | Chats / Messages、search、composer                |
 | Membership / Credits | 通过 | 通过 | plan、limits、models、preview balance             |
@@ -56,9 +56,11 @@ npm run check:web-budget
 - 最大单一生产 JavaScript chunk ≤ 4 MiB；
 - CSS 总量 ≤ 1 MiB。
 
-2026-07-26 生产构建实测：JavaScript 总量 7.36 MiB，最大 chunk 1.31 MiB，CSS 总量 0.27 MiB，三项均通过。
+2026-07-26 生产构建实测：JavaScript 总量 7.37 MiB，最大 chunk 1.31 MiB，CSS 总量 0.29 MiB，三项均通过。standalone 与 `VERCEL=1` 的 Next.js 原生构建均成功。
 
 阈值可通过 `TELLORIA_MAX_JS_BYTES`、`TELLORIA_MAX_CHUNK_BYTES` 和 `TELLORIA_MAX_CSS_BYTES` 收紧。预算检测只接受生产构建输出，缺少 `.next` 时直接失败。
+
+自动验证同时包含 TypeScript 检查和 23 项契约测试；GitHub Actions 在 PR 与 `main` push 上执行类型、单测、构建和 bundle 预算四道守卫。
 
 ## Core Web Vitals 说明
 

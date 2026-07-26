@@ -1,7 +1,8 @@
 import webpack from "webpack";
 
-const mode = process.env.BUILD_MODE ?? "standalone";
-console.log("[Next] build mode", mode);
+const isVercel = Boolean(process.env.VERCEL);
+const mode = isVercel ? undefined : (process.env.BUILD_MODE ?? "standalone");
+console.log("[Next] build mode", isVercel ? "vercel" : mode);
 
 const disableChunk = !!process.env.DISABLE_CHUNK || mode === "export";
 console.log("[Next] build with chunk: ", !disableChunk);
@@ -26,7 +27,7 @@ const nextConfig = {
 
     return config;
   },
-  output: mode,
+  ...(mode ? { output: mode } : {}),
   images: {
     unoptimized: mode === "export",
   },

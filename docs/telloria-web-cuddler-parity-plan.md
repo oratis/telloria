@@ -1,10 +1,10 @@
 # Telloria Web 对齐 Cuddler 推进方案
 
-> 状态：阶段实现完成，等待堆叠 PR 合并
+> 状态：实现与 `web-v0.4.50` 增量同步完成，进入最终整合 PR 验收
 > 调研日期：2026-07-26
 > Telloria 基线：`3f18c06f`（`origin/main`，0 ahead / 0 behind）
-> Cuddler 代码基线：`ea72092b`（`origin/main`）
-> Cuddler 线上视觉基线：`web-v0.4.49` / `bf7cd613`
+> Cuddler 代码基线：`c79c1f50`（`origin/main`）
+> Cuddler 线上视觉基线：`web-v0.4.50` / `4fea686b`
 
 ## 1. 目标与边界
 
@@ -32,9 +32,9 @@
 ### 2.1 仓库与运行状态
 
 - Telloria 远端 `main` 已是最新，但本机存在一套尚未提交的 Next.js/NextChat 迁移工程；旧静态站文件处于删除状态，新工程文件处于未跟踪状态。
-- Cuddler 本机原落后 6 个提交，已安全 fast-forward 到 `c2d9f1c6`。
+- Cuddler 本机已安全 fast-forward 到 `c79c1f50`，并以 `web-v0.4.50` 发布点复核网页契约。
 - Telloria 新工程可在本地运行，核心自定义页面包括 Explore、Scene、Scene Chat、Profile、Subscribe 和 Auth。
-- Cuddler 本地页面依赖完整认证/API 环境，匿名本地预览会触发数据错误；调研因此同时采用最新源码和线上 `web-v0.4.49` 的真实渲染结果。
+- Cuddler 本地页面依赖完整认证/API 环境，匿名本地预览会触发数据错误；调研因此同时采用最新源码和线上 `web-v0.4.50` 的真实渲染结果。
 
 ### 2.2 架构差异
 
@@ -56,11 +56,14 @@ Telloria 已经复刻了较早一代 Cuddler 的轮廓，但两者不是同一�
 
 - Lorebook 编辑页增加 entry title 与 9 类 entry type；
 - Lorebook 增加读者可见 badge / viewer，并保留 private / hint / full 可见性；
+- Lorebook 支持 Universe 归属，并可显式借用至多两个其他角色的 Lorebook；
+- Lorebook 支持 AI 草拟条目，采纳后默认关闭，避免未审阅知识直接影响对话；
+- 作者可从助手回复发起 Lore 修正，生成默认启用的 `correction` 条目；
 - 聊天/私信/房间输入区固定到可视视口底部，适配移动软键盘；
 - Explore 的 Challenge / Game Rooms Banner 修复窄屏换行；
 - 布局与 Sidebar 增加与上述移动视口修复配套的 viewport 约束。
 
-这些变化会进入后续对应阶段，而不是在 Explore 基础阶段里以孤立补丁硬塞。
+这些变化已按所属页面和本地数据契约完成同步，没有引入 Cuddler 私有 API、数据库或账号依赖。
 
 ## 3. 正反方辩论
 
@@ -166,6 +169,14 @@ Telloria 已经复刻了较早一代 Cuddler 的轮廓，但两者不是同一�
 - i18n、键盘可达、Skip link、aria-current、错误/加载/空态；
 - 视觉回归截图、路由 smoke、性能预算；
 - `docs/cuddler-web-sync-log.md` 记录以后每次同步的 Cuddler commit 范围。
+
+### 最终整合 PR：`web-v0.4.50` 收尾
+
+- 将 5 个阶段合并为一个相对 `main` 的可独立验收变更；
+- 补齐 Shared Worlds、AI Lorebook draft 与聊天回复 Lore 修正；
+- 增加 GitHub Actions 类型、单测、构建和 bundle 预算检查；
+- 将 Vercel 明确配置为 Next.js 原生构建，避免沿用旧静态站部署模式；
+- 最终整合 PR 通过后合并，关闭被取代的堆叠 PR。
 
 ## 5. 决策记录
 

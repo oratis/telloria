@@ -4,8 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { Path } from "../constant";
 import {
   LOREBOOK_ENTRY_TYPES,
+  buildCorrectionDraft,
+  buildLorebookDrafts,
   createDefaultLorebook,
   formatLorebookType,
+  readEffectiveLorebookEntries,
   readLorebook,
   writeLorebook,
   type Lorebook,
@@ -13,7 +16,10 @@ import {
   type LorebookEntryType,
   type LorebookVisibility,
 } from "../data/lorebook";
-import { getCharacterById } from "../data/scene-chat";
+import {
+  CHARACTER_DIRECTORY,
+  getCharacterById,
+} from "../data/scene-chat";
 import styles from "./lorebook.module.scss";
 
 export function LoreBadge({
@@ -49,7 +55,11 @@ export function LorebookViewer({
     setLorebook(readLorebook(character.id, character.name));
   }, [character.id, character.name]);
 
-  const enabled = lorebook.entries.filter((entry) => entry.enabled);
+  const enabled = readEffectiveLorebookEntries(
+    character.id,
+    character.name,
+    CHARACTER_DIRECTORY,
+  );
   const visibleEntries = lorebook.visibility === "full" ? enabled : [];
 
   return (
@@ -134,7 +144,7 @@ function newEntry(): LorebookEntry {
   return {
     id: `entry-${Date.now()}`,
     title: "Untitled entry",
-    type: "other",
+    type: "culture",
     keys: [],
     content: "",
     enabled: true,
@@ -149,6 +159,9 @@ export function LorebookEditorPage({ characterId }: { characterId: string }) {
   );
   const [selectedId, setSelectedId] = useState("");
   const [saved, setSaved] = useState(false);
+  const [showBorrowPicker, setShowBorrowPicker] = useState(false);
+  const [drafting, setDrafting] = useState(false);
+  const [drafts, setDrafts] = useState<LorebookEntry[]>([]);
 
   useEffect(() => {
     const value = readLorebook(character.id, character.name);
@@ -190,6 +203,53 @@ export function LorebookEditorPage({ characterId }: { characterId: string }) {
     setSaved(true);
   };
 
+  const updateBook = (patch: Partial<Lorebook>) => {
+    setSaved(false);
+    setLorebook((value) => ({ ...value, ...patch }));
+  };
+
+  const toggleLinkedCharacter = (characterId: string) => {
+    setSaved(false);
+    setLorebook((value) => ({
+      ...value,
+      linkedCharacterIds: value.linkedCharacterIds.includes(characterId)
+        ? value.linkedCharacterIds.filter((id) => id !== characterId)
+        : [...value.linkedCharacterIds, characterId].slice(0, 2),
+    }));
+  };
+
+  const draftWithAI = () => {
+    setDrafting(true);
+    window.setTimeout(() => {
+      setDrafts(buildLorebookDrafts(character.name, character.summary));
+      setDrafting(false);
+    }, 280);
+  };
+
+  const adoptDraft = (draft: LorebookEntry) => {
+    const entry = {
+      ...draft,
+      id: `entry-${Date.now()}-${draft.type}`,
+      enabled: false,
+    };
+    setLorebook((value) => ({
+      ...value,
+      entries: [...value.entries, entry],
+    }));
+    setDrafts((value) => value.filter((item) => item.id !== draft.id));
+    setSelectedId(entry.id);
+    setSaved(false);
+  };
+
+  const linkedCharacters = lorebook.linkedCharacterIds
+    .map((id) => CHARACTER_DIRECTORY.find((item) => item.id === id))
+    .filter((item): item is (typeof CHARACTER_DIRECTORY)[number] => Boolean(item));
+  const borrowCandidates = CHARACTER_DIRECTORY.filter(
+    (item) =>
+      item.id !== character.id &&
+      !lorebook.linkedCharacterIds.includes(item.id),
+  );
+
   return (
     <div className={styles.editorPage}>
       <header className={styles.editorHeader}>
@@ -224,31 +284,147 @@ export function LorebookEditorPage({ characterId }: { characterId: string }) {
         </aside>
 
         <main className={styles.entryEditor}>
+          <section className={styles.sharedWorlds}>
+            <header>
+              <div>
+                <small>SHARED WORLDS</small>
+                <h2>Reuse world lore</h2>
+                <p>
+                  Group characters into one universe or borrow a world from
+                  another character.
+                </p>
+              </div>
+            </header>
+
+            <label>
+              Universe
+              <input
+                value={lorebook.universeName}
+                onChange={(event) =>
+                  updateBook({ universeName: event.target.value.slice(0, 80) })
+                }
+                placeholder="Astral Station"
+              />
+              <small>
+                Characters with the same universe name share their active lore.
+              </small>
+            </label>
+
+            <div className={styles.borrowedWorlds}>
+              <div>
+                <span>Borrowed worlds</span>
+                <button
+                  type="button"
+                  onClick={() => setShowBorrowPicker((value) => !value)}
+                  disabled={lorebook.linkedCharacterIds.length >= 2}
+                >
+                  + Borrow
+                </button>
+              </div>
+              {linkedCharacters.length > 0 ? (
+                <ul>
+                  {linkedCharacters.map((item) => (
+                    <li key={item.id}>
+                      <span>
+                        <b>{item.name}&apos;s world</b>
+                        <small>
+                          {
+                            readLorebook(item.id, item.name).entries.filter(
+                              (entry) => entry.enabled,
+                            ).length
+                          }{" "}
+                          active entries
+                        </small>
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Stop borrowing ${item.name}'s world`}
+                        onClick={() => toggleLinkedCharacter(item.id)}
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>No borrowed worlds yet.</p>
+              )}
+
+              {showBorrowPicker && (
+                <div className={styles.borrowPicker}>
+                  {borrowCandidates.map((item) => (
+                    <button
+                      type="button"
+                      key={item.id}
+                      onClick={() => {
+                        toggleLinkedCharacter(item.id);
+                        setShowBorrowPicker(false);
+                      }}
+                    >
+                      <span>{item.name}&apos;s world</span>
+                      <small>Borrow active entries</small>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className={styles.aiDrafts}>
+            <header>
+              <div>
+                <small>DRAFT WITH AI</small>
+                <h2>Start from a reviewable draft</h2>
+                <p>
+                  Turn the character premise into starter lore. Kept entries
+                  begin inactive until you approve them.
+                </p>
+              </div>
+              <button type="button" onClick={draftWithAI} disabled={drafting}>
+                {drafting ? "Drafting…" : "✦ Draft"}
+              </button>
+            </header>
+
+            {drafts.length > 0 && (
+              <ul>
+                {drafts.map((draft) => (
+                  <li key={draft.id}>
+                    <div>
+                      <span>{formatLorebookType(draft.type)}</span>
+                      <h3>{draft.title}</h3>
+                      <p>{draft.content}</p>
+                      <div className={styles.keys}>
+                        {draft.keys.map((key) => (
+                          <span key={key}>{key}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <button type="button" onClick={() => adoptDraft(draft)}>
+                      Keep
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
           <section className={styles.bookSettings}>
             <label>
               Lorebook name
               <input
                 value={lorebook.name}
-                onChange={(event) => {
-                  setSaved(false);
-                  setLorebook((value) => ({
-                    ...value,
-                    name: event.target.value,
-                  }));
-                }}
+                onChange={(event) => updateBook({ name: event.target.value })}
               />
             </label>
             <label>
               Reader visibility
               <select
                 value={lorebook.visibility}
-                onChange={(event) => {
-                  setSaved(false);
-                  setLorebook((value) => ({
-                    ...value,
+                onChange={(event) =>
+                  updateBook({
                     visibility: event.target.value as LorebookVisibility,
-                  }));
-                }}
+                  })
+                }
               >
                 <option value="private">Private</option>
                 <option value="hint">Titles only</option>
@@ -335,6 +511,110 @@ export function LorebookEditorPage({ characterId }: { characterId: string }) {
           )}
         </main>
       </div>
+    </div>
+  );
+}
+
+export function LoreFixModal({
+  characterId,
+  characterName,
+  message,
+  onClose,
+  onSaved,
+}: {
+  characterId: string;
+  characterName: string;
+  message: string;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const [note, setNote] = useState("");
+  const [draft, setDraft] = useState<LorebookEntry | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  const saveDraft = () => {
+    if (!draft) return;
+    const lorebook = readLorebook(characterId, characterName);
+    writeLorebook(characterId, {
+      ...lorebook,
+      entries: [...lorebook.entries, draft],
+    });
+    setSaved(true);
+    onSaved();
+  };
+
+  return (
+    <div className={styles.backdrop} onClick={onClose}>
+      <section
+        className={styles.fixModal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fix-lore-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <header>
+          <div>
+            <small>WORLD INFO</small>
+            <h2 id="fix-lore-title">Fix this in world lore</h2>
+          </div>
+          <button aria-label="Close correction" onClick={onClose}>
+            ×
+          </button>
+        </header>
+
+        {saved ? (
+          <div className={styles.fixSaved}>
+            <span>✓</span>
+            <p>Saved. The correction applies from the next reply.</p>
+            <button onClick={onClose}>Done</button>
+          </div>
+        ) : (
+          <>
+            <p>
+              Capture what this reply got wrong while the context is still
+              fresh.
+            </p>
+            <label>
+              What should be true instead? <small>Optional</small>
+              <input
+                value={note}
+                onChange={(event) => setNote(event.target.value.slice(0, 300))}
+                placeholder="Miko never forgets the rooftop promise."
+              />
+            </label>
+
+            {draft && (
+              <div className={styles.fixDraft}>
+                <span>{formatLorebookType(draft.type)}</span>
+                <h3>{draft.title}</h3>
+                <p>{draft.content}</p>
+                <div className={styles.keys}>
+                  {draft.keys.map((key) => (
+                    <span key={key}>{key}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <footer>
+              <button onClick={onClose}>Cancel</button>
+              {draft ? (
+                <button onClick={saveDraft}>Save entry</button>
+              ) : (
+                <button
+                  onClick={() =>
+                    setDraft(
+                      buildCorrectionDraft(characterName, message, note),
+                    )
+                  }
+                >
+                  ✦ Draft the fix
+                </button>
+              )}
+            </footer>
+          </>
+        )}
+      </section>
     </div>
   );
 }

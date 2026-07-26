@@ -1,5 +1,9 @@
 {
-    "github": {
-        "silent": true
-    }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "yarn install --frozen-lockfile",
+  "buildCommand": "npm run build",
+  "github": {
+    "silent": true
+  }
 }

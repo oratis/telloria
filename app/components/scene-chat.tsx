@@ -6,13 +6,14 @@ import { Path } from "../constant";
 import { useMobileScreen } from "../utils";
 import { showToast } from "./ui-lib";
 import { TelloriaSidebar } from "./telloria-sidebar";
-import { LoreBadge, LorebookViewer } from "./lorebook";
-import { readLorebook } from "../data/lorebook";
+import { LoreBadge, LorebookViewer, LoreFixModal } from "./lorebook";
+import { readEffectiveLorebookEntries } from "../data/lorebook";
 import styles from "./scene-chat.module.scss";
 import {
   type ChatMessage,
   type ChatMode,
   type MessageType,
+  CHARACTER_DIRECTORY,
   SMART_REPLY_CANDIDATES,
   buildContinueText,
   buildGeneratedImageUrl,
@@ -85,6 +86,7 @@ export function SceneChatPage() {
   const [showLorebook, setShowLorebook] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [loreCount, setLoreCount] = useState(0);
+  const [fixingMessage, setFixingMessage] = useState<ChatMessage | null>(null);
 
   const messageEndRef = useRef<HTMLDivElement>(null);
 
@@ -103,8 +105,10 @@ export function SceneChatPage() {
 
   useEffect(() => {
     setLoreCount(
-      readLorebook(character.id, character.name).entries.filter(
-        (entry) => entry.enabled,
+      readEffectiveLorebookEntries(
+        character.id,
+        character.name,
+        CHARACTER_DIRECTORY,
       ).length,
     );
   }, [character.id, character.name, showLorebook]);
@@ -466,6 +470,15 @@ export function SceneChatPage() {
 
               <div className={styles["message-actions"]}>
                 <button onClick={() => regenerateMessage(message.id)}>↻</button>
+                {message.role === "assistant" && message.type === "text" && (
+                  <button
+                    aria-label="Fix this in world lore"
+                    title="Fix this in world lore"
+                    onClick={() => setFixingMessage(message)}
+                  >
+                    ▤
+                  </button>
+                )}
                 <button
                   className={clsx({ [styles.active]: message.liked === true })}
                   onClick={() =>
@@ -592,6 +605,24 @@ export function SceneChatPage() {
         <LorebookViewer
           characterId={character.id}
           onClose={() => setShowLorebook(false)}
+        />
+      )}
+
+      {fixingMessage && (
+        <LoreFixModal
+          characterId={character.id}
+          characterName={character.name}
+          message={fixingMessage.content}
+          onClose={() => setFixingMessage(null)}
+          onSaved={() =>
+            setLoreCount(
+              readEffectiveLorebookEntries(
+                character.id,
+                character.name,
+                CHARACTER_DIRECTORY,
+              ).length,
+            )
+          }
         />
       )}
     </div>
